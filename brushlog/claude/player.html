@@ -1,0 +1,313 @@
+<title>__TITLE__</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@600&display=swap">
+<style>
+/* Layout: the painting hangs on a dark gallery wall at left; a narrow studio log at right holds the replay controls. */
+:root{
+  --wall:#2b2f2a;--wall-2:#3a3f37;
+  --bg:#eef0e9;--panel:#f7f8f3;--fg:#24261f;--muted:#62665a;--line:#d3d6c9;
+  --cobalt:#2c5d9e;--cobalt-ink:#ffffff;--chrome:#c98f1c;--focus:#2c5d9e;
+  --display:"Noto Serif SC","Songti SC","STSong",serif;
+  --body:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,sans-serif;
+  --mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#1c1e1a;--panel:#23261f;--fg:#ebeadf;--muted:#a3a593;--line:#3b3f35;
+  --cobalt:#79a6e6;--cobalt-ink:#101a2a;--chrome:#e0aa3d;--focus:#9cc0f2;color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#1c1e1a;--panel:#23261f;--fg:#ebeadf;--muted:#a3a593;--line:#3b3f35;
+  --cobalt:#79a6e6;--cobalt-ink:#101a2a;--chrome:#e0aa3d;--focus:#9cc0f2;color-scheme:dark}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--fg);font:14px/1.6 var(--body)}
+button,select,input{font:inherit;color:inherit}
+button,select{cursor:pointer}
+:focus-visible{outline:2px solid var(--focus);outline-offset:3px}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) 380px;min-height:100%}
+.wall{background:radial-gradient(ellipse at 45% 40%,var(--wall-2),var(--wall) 80%);display:grid;place-items:center;
+  padding-block:28px;padding-left:max(28px,env(safe-area-inset-left,0px));padding-right:28px;min-width:0}
+.frame{position:relative;width:min(100%,calc((100svh - 56px)*560/710));max-width:100%;aspect-ratio:560/710;
+  background:#e9dfc3;box-shadow:0 1px 2px #0008,0 18px 40px -12px #000a}
+.frame canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.tip{position:absolute;width:12px;height:12px;border-radius:50%;transform:translate(-50%,-50%);pointer-events:none;
+  border:1.5px solid #fff;box-shadow:0 0 0 1px #0009}
+.loading{position:absolute;inset:auto 0 0 0;padding:10px 14px;background:#151712d9;color:#f2efe2;font:12px/1.4 var(--mono)}
+.panel{background:var(--panel);border-left:1px solid var(--line);display:flex;flex-direction:column;gap:22px;
+  padding-block:30px;padding-left:28px;padding-right:max(28px,env(safe-area-inset-right,0px));min-width:0}
+.eyebrow{font:12px/1.4 var(--mono);letter-spacing:.06em;color:var(--muted);margin:0}
+h1{font:600 34px/1.2 var(--display);margin:6px 0 0;text-wrap:balance;letter-spacing:.04em}
+h1 em{font-style:normal;color:var(--cobalt)}
+.lede{margin:10px 0 0;color:var(--muted);max-width:34em}
+.facts{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;margin:0;padding:14px 0 0;border-top:1px solid var(--line)}
+.facts dt{color:var(--muted);font-size:12px;padding-top:1px}
+.facts dd{margin:0;font-size:13px;min-width:0}
+.facts dd b{font:600 13px var(--mono);font-variant-numeric:tabular-nums}
+h2{font-size:12px;letter-spacing:.12em;font-weight:600;margin:0;color:var(--muted)}
+.row{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+.count{font:12px var(--mono);font-variant-numeric:tabular-nums;color:var(--muted)}
+.count b{color:var(--fg);font-weight:600}
+input[type=range]{width:100%;accent-color:var(--cobalt);margin:10px 0 8px}
+.transport{display:grid;grid-template-columns:42px 1fr 42px 42px;gap:6px}
+.transport button{min-height:40px;border:1px solid var(--line);background:transparent;border-radius:6px;font-weight:600}
+.transport button:hover:not(:disabled){border-color:var(--cobalt)}
+.transport button:disabled{opacity:.4;cursor:default}
+.transport .play{background:var(--cobalt);color:var(--cobalt-ink);border-color:var(--cobalt)}
+.selects{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+.selects label{display:flex;flex-direction:column;gap:4px;font-size:12px;color:var(--muted);min-width:0}
+.selects select{min-height:36px;border:1px solid var(--line);border-radius:6px;background:var(--bg);padding:0 8px;min-width:0}
+.now{display:grid;grid-template-columns:150px 1fr;gap:12px;align-items:start;margin-top:10px}
+.now canvas{width:100%;aspect-ratio:3/2;display:block;border-radius:4px;background:#000;border:1px solid var(--line)}
+.now p{margin:0;font-size:13px}
+.now .stage{display:flex;align-items:center;gap:8px;font-weight:600}
+.swatch{width:14px;height:14px;border-radius:3px;flex:none;box-shadow:inset 0 0 0 1px #0003}
+.now .info{color:var(--muted);font:12px/1.6 var(--mono);margin-top:4px}
+.refbox{display:grid;grid-template-columns:72px 1fr;gap:12px;align-items:center;border-top:1px solid var(--line);padding-top:14px}
+.refbox img{width:72px;border-radius:2px;display:block}
+.refbox p{margin:0;font-size:12px;color:var(--muted)}
+.refbox a{color:var(--cobalt)}
+.keys{font-size:12px;color:var(--muted);margin:0}
+kbd{font:11px var(--mono);border:1px solid var(--line);border-radius:3px;padding:0 4px}
+body.export .panel,body.export .tip,body.export .loading{display:none}
+body.export .layout{display:block}
+body.export .wall{padding:0;background:none}
+body.export .frame{width:1120px;max-width:none;box-shadow:none}
+@media (max-width:860px){
+  .layout{grid-template-columns:1fr}
+  .wall{padding-block:16px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+  .frame{width:min(100%,calc(62svh*560/710))}
+  .panel{border-left:0;border-top:1px solid var(--line);padding-block:20px 28px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+  h1{font-size:28px}
+}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto}}
+</style>
+<main class="layout">
+  <section class="wall" aria-label="画布">
+    <div class="frame" id="frame">
+      <canvas id="base" role="img" aria-label="__ALT__"></canvas>
+      <canvas id="wet" aria-hidden="true"></canvas>
+      <canvas id="grain" aria-hidden="true"></canvas>
+      <div class="tip" id="tip" hidden></div>
+      <div class="loading" id="loading" role="status">正在铺画面…</div>
+    </div>
+  </section>
+  <aside class="panel">
+    <header>
+      <p class="eyebrow">VAN GOGH · TOURNESOLS · 1888 ／ 数字油画</p>
+      <h1>向日葵 · <em>__VARIANT__</em></h1>
+      <p class="lede">__LEDE__</p>
+    </header>
+    <dl class="facts" id="facts"></dl>
+    <section aria-label="逐笔回放">
+      <div class="row"><h2>逐笔回放</h2><span class="count"><b id="pos">0</b> / <span id="total">0</span> 笔</span></div>
+      <input id="timeline" type="range" min="0" max="1" step="1" value="0" aria-label="定位到第几笔">
+      <div class="transport">
+        <button id="home" title="回到空白画布（Home）" aria-label="回到空白画布">⇤</button>
+        <button id="play" class="play">开始回放</button>
+        <button id="prev" title="上一笔（←）" aria-label="上一笔">←</button>
+        <button id="next" title="画下一笔（→）" aria-label="画下一笔">→</button>
+      </div>
+      <div class="selects">
+        <label for="stage">绘画阶段<select id="stage"></select></label>
+        <label for="rate">回放速度<select id="rate">
+          <option value="0.5">慢看 · 每笔 2 秒</option>
+          <option value="4">每秒 4 笔</option>
+          <option value="40">每秒 40 笔</option>
+          <option value="tour" selected>全程约 60 秒</option>
+        </select></label>
+      </div>
+    </section>
+    <section aria-label="当前这一笔">
+      <h2>当前这一笔</h2>
+      <div class="now">
+        <canvas id="lens" width="360" height="240" aria-label="笔尖局部放大"></canvas>
+        <div><p class="stage"><i class="swatch" id="swatch"></i><span id="stageName">完成</span></p>
+          <p class="info" id="info">—</p></div>
+      </div>
+    </section>
+    <div class="refbox">
+      <img src="data:image/jpeg;base64,__THUMB__" alt="梵高《向日葵》原作缩略图，作参考">
+      <p>参考：梵高《向日葵》，1888，伦敦国家美术馆藏。页面只放这张缩略图对照，不含高清原图。<br><a href="https://www.nationalgallery.org.uk/paintings/vincent-van-gogh-sunflowers" target="_blank" rel="noreferrer">原作页面 ↗</a></p>
+    </div>
+    <p class="keys"><kbd>空格</kbd> 播放 / 暂停 · <kbd>←</kbd> <kbd>→</kbd> 逐笔 · <kbd>Home</kbd> <kbd>End</kbd></p>
+  </aside>
+</main>
+<script id="paint-data" type="application/json">__DATA__</script>
+<script>
+'use strict';
+const DATA=JSON.parse(document.getElementById('paint-data').textContent);
+const {W,H,stages,meta}=DATA,S=DATA.strokes,N=S.length,Q=2;
+const $=id=>document.getElementById(id),fmt=n=>n.toLocaleString('en-US');
+const base=$('base'),wet=$('wet'),grain=$('grain'),lens=$('lens');
+for(const c of [base,wet,grain]){c.width=W*Q;c.height=H*Q}
+const bctx=base.getContext('2d'),wctx=wet.getContext('2d'),lctx=lens.getContext('2d');
+bctx.setTransform(Q,0,0,Q,0,0);wctx.setTransform(Q,0,0,Q,0,0);
+const RELIEF=meta.relief??1,LIGHT=[-0.6,-0.8],KIND=['圆头笔','平刷','点戳','细线笔','扁笔'];
+
+function rng(seed){let s=seed>>>0||1;return()=>{s=(Math.imul(s,1664525)+1013904223)>>>0;return s/4294967296}}
+const clamp=(x,a,b)=>x<a?a:x>b?b:x;
+function hex(h){return [parseInt(h.slice(0,2),16),parseInt(h.slice(2,4),16),parseInt(h.slice(4,6),16)]}
+function shade(c,k){return k>=0?c.map(v=>Math.round(v+(255-v)*k)):c.map(v=>Math.round(v*(1+k)))}
+const css=(c,a)=>`rgba(${c[0]},${c[1]},${c[2]},${a})`;
+
+// Canvas weave under everything: a faint linen grain.
+(function(){const g=grain.getContext('2d'),t=document.createElement('canvas');t.width=t.height=128;
+ const x=t.getContext('2d'),im=x.createImageData(128,128),r=rng(97);
+ for(let y=0,i=0;y<128;y++)for(let X=0;X<128;X++,i+=4){
+  const v=(r()-.5)*1.2+.5*Math.sin(X*Math.PI/2.5)+.4*Math.sin(y*Math.PI/2.5);
+  im.data[i]=v>0?255:40;im.data[i+1]=v>0?250:30;im.data[i+2]=v>0?230:12;im.data[i+3]=Math.round(Math.min(1,Math.abs(v))*16)}
+ x.putImageData(im,0,0);g.fillStyle=g.createPattern(t,'repeat');g.fillRect(0,0,grain.width,grain.height)})();
+
+// Geometry: Catmull-Rom through the control points, arc length, normals, and a pressure profile per brush.
+const cache=new Map();
+function geom(i){
+ let g=cache.get(i);if(g)return g;
+ const a=S[i],w=a[1],kind=a[2],P=[];
+ for(let k=3;k<a.length;k+=2)P.push([a[k],a[k+1]]);
+ if(P.length===1)P.push([P[0][0]+.01,P[0][1]]);
+ const out=[];let len=0,last=null;
+ for(let j=0;j<P.length-1;j++){
+  const A=P[Math.max(0,j-1)],B=P[j],C=P[j+1],D=P[Math.min(P.length-1,j+2)];
+  const steps=clamp(Math.ceil(Math.hypot(C[0]-B[0],C[1]-B[1])/Math.max(.8,w*.35)),1,30);
+  for(let s=j?1:0;s<=steps;s++){
+   const t=s/steps,t2=t*t,t3=t2*t,p=[0,1].map(q=>.5*(2*B[q]+(-A[q]+C[q])*t+(2*A[q]-5*B[q]+4*C[q]-D[q])*t2+(-A[q]+3*B[q]-3*C[q]+D[q])*t3));
+   if(last)len+=Math.hypot(p[0]-last[0],p[1]-last[1]);out.push({x:p[0],y:p[1],d:len});last=p}
+ }
+ const r=rng(Math.imul(i+1,2654435761)),ph=r()*6.283;let lit=0;
+ out.forEach((p,j)=>{
+  const A=out[Math.max(0,j-1)],B=out[Math.min(out.length-1,j+1)],dx=B.x-A.x,dy=B.y-A.y,L=Math.hypot(dx,dy)||1;
+  p.nx=-dy/L;p.ny=dx/L;lit+=p.nx*LIGHT[0]+p.ny*LIGHT[1];
+  const u=len?p.d/len:.5;let f;
+  if(kind===1)f=(.82+.18*Math.min(1,u/.08))*(1-.12*u);
+  else if(kind===2)f=.35+.65*Math.pow(Math.max(0,Math.sin(Math.PI*clamp(u,.04,.96))),.55);
+  else if(kind===3)f=.45+.55*Math.pow(Math.max(0,Math.sin(Math.PI*u)),.5);
+  else f=Math.pow(Math.min(1,u/.12),.6)*Math.pow(Math.min(1,(1-u)/.3),.45)*.7+.3;
+  p.r=w/2*f*(1+.05*Math.sin(ph+u*9));
+ });
+ const c=hex(a[0]),K=kind===3?2:kind===2?3:clamp(Math.round(w*(kind===1?.8:1.1)),3,12),br=[];
+ for(let k=0;k<K;k++)br.push({off:K===1?0:-.85+1.7*(k+.2+r()*.6)/K,k:(r()-.5)*(kind===1?.22:kind===4?.14:kind===3?.1:.26),end:kind===0?1-r()*.28:kind===1?1-r()*.18:1,
+   a:kind===1?.32+r()*.2:kind===3?.5:.45+r()*.3});
+ g={pts:out,len:len||.01,w,kind,c,br,lit:lit/out.length,ph};cache.set(i,g);
+ if(cache.size>4000)cache.delete(cache.keys().next().value);
+ return g;
+}
+function cut(g,t){
+ if(t>=1)return g.pts;
+ const lim=g.len*t,p=g.pts,res=[];
+ for(let j=0;j<p.length;j++){
+  if(p[j].d<=lim){res.push(p[j]);continue}
+  if(j){const A=p[j-1],B=p[j],v=(lim-A.d)/((B.d-A.d)||1),q={};for(const k of ['x','y','r','nx','ny','d'])q[k]=A[k]+(B[k]-A[k])*v;res.push(q)}
+  break}
+ return res;
+}
+function ribbon(ctx,pts,f0,f1){
+ ctx.beginPath();
+ for(let j=0;j<pts.length;j++){const p=pts[j],x=p.x+p.nx*p.r*f0,y=p.y+p.ny*p.r*f0;j?ctx.lineTo(x,y):ctx.moveTo(x,y)}
+ for(let j=pts.length-1;j>=0;j--){const p=pts[j];ctx.lineTo(p.x+p.nx*p.r*f1,p.y+p.ny*p.r*f1)}
+ ctx.closePath();
+}
+function line(ctx,pts,f,until){
+ ctx.beginPath();let started=false;
+ for(const p of pts){if(p.d>until)break;const x=p.x+p.nx*p.r*f,y=p.y+p.ny*p.r*f;started?ctx.lineTo(x,y):ctx.moveTo(x,y);started=true}
+}
+// One brushstroke: body of paint, bristle streaks with slightly different pigment, then the raised ridge catching light.
+function paint(ctx,i,t){
+ if(i<0||i>=N||t<=0)return null;
+ const g=geom(i),pts=cut(g,t);if(!pts.length)return g.pts[0];
+ const {kind,c,w}=g,tip=pts[pts.length-1];
+ ctx.lineCap='round';ctx.lineJoin='round';
+ ctx.fillStyle=css(c,kind===1?.62:kind===3?.95:.93);
+ if(g.len<w*.6){ // a touch of the brush rather than a pull: a round dab
+  const m=pts[pts.length>>1],R=w/2*Math.min(1,.55+.45*t);ctx.beginPath();ctx.ellipse(m.x,m.y,R,R*.86,g.ph,0,6.283);ctx.fill();
+  for(const b of g.br){ctx.beginPath();ctx.ellipse(m.x+b.off*R*.35,m.y-b.off*R*.2,R*(.55+.3*Math.abs(b.off)),R*.3,g.ph+b.off,0,6.283);ctx.fillStyle=css(shade(c,b.k),b.a*.5);ctx.fill()}
+  return m}
+ ribbon(ctx,pts,-1,1);ctx.fill();
+ for(const q of [pts[0],tip]){ctx.beginPath();ctx.arc(q.x,q.y,q.r,0,6.283);ctx.fill()}
+ if(pts.length>1){
+  for(const b of g.br){
+   line(ctx,pts,b.off,g.len*b.end);ctx.strokeStyle=css(shade(c,b.k),b.a);
+   ctx.lineWidth=Math.max(.25,2*tip.r/g.br.length*1.15+.1);ctx.stroke()}
+ }
+ if(kind!==1&&pts.length>1&&w>1.6){
+  const s=g.lit>=0?1:-1,m=Math.min(1,Math.abs(g.lit)+.35),thick=(kind===2?1.4:kind===4?.25:kind===3?.5:Math.min(1,w/5))*RELIEF;
+  line(ctx,pts,.62*s,1e9);ctx.strokeStyle=`rgba(255,247,222,${(.10+.22*m)*thick})`;ctx.lineWidth=Math.max(.3,w*.13);ctx.stroke();
+  line(ctx,pts,-.86*s,1e9);ctx.strokeStyle=`rgba(58,36,8,${(.08+.18*m)*thick})`;ctx.lineWidth=Math.max(.3,w*.12);ctx.stroke();
+  if(kind===2){const p=pts[Math.floor(pts.length/2)];ctx.fillStyle=`rgba(255,248,226,${.18+.12*m})`;ctx.beginPath();
+   ctx.arc(p.x+p.nx*p.r*.35*s,p.y+p.ny*p.r*.35*s,Math.max(.35,p.r*.32),0,6.283);ctx.fill()}
+ }
+ return tip;
+}
+// Replay state, with snapshots so scrubbing backwards does not repaint from the first stroke.
+let committed=0,pos=0,playing=false,single=false,singleEnd=0,raf=0,lastT=null,ready=false;
+const snaps=new Map(),stride=Math.max(500,Math.ceil(N/10));
+function ground(){bctx.fillStyle='#e9dfc3';bctx.fillRect(0,0,W,H)}
+function snap(n){const c=document.createElement('canvas');c.width=base.width;c.height=base.height;c.getContext('2d').drawImage(base,0,0);snaps.set(n,c)}
+function seek(n){
+ if(n<committed||(Math.floor(n/stride)*stride>committed&&snaps.has(Math.floor(n/stride)*stride))){
+  let k=Math.floor(n/stride)*stride;while(k>0&&!snaps.has(k))k-=stride;
+  bctx.save();bctx.setTransform(1,0,0,1,0,0);
+  if(k>0)bctx.drawImage(snaps.get(k),0,0);bctx.restore();if(k===0)ground();committed=k}
+ while(committed<n){paint(bctx,committed,1);committed++;if(committed%stride===0&&!snaps.has(committed))snap(committed)}
+}
+function stageOf(i){let k=stages.length-1;while(k>0&&i<stages[k][0])k--;return k}
+const tipEl=$('tip'),tl=$('timeline'),stageSel=$('stage'),rate=$('rate');
+function lensAt(x,y,span,dot){
+ const ht=span*lens.height/lens.width,l=clamp(x-span/2,0,W-span),t=clamp(y-ht/2,0,H-ht);
+ for(const c of [base,wet,grain])lctx.drawImage(c,l*Q,t*Q,span*Q,ht*Q,0,0,lens.width,lens.height);
+ if(dot){lctx.beginPath();lctx.arc((x-l)/span*lens.width,(y-t)/ht*lens.height,7,0,6.283);lctx.lineWidth=3;lctx.strokeStyle='#000a';lctx.stroke();lctx.lineWidth=1.5;lctx.strokeStyle='#fff';lctx.stroke()}
+}
+function draw(v){
+ pos=clamp(v,0,N);const n=Math.floor(pos),f=pos-n;seek(n);
+ wctx.clearRect(0,0,W,H);
+ const active=f>1e-6?n:clamp(n-1,0,N-1),g=geom(active);
+ const p=f>1e-6?paint(wctx,n,f):n===0?g.pts[0]:g.pts[g.pts.length-1];
+ const show=pos>0&&pos<N;tipEl.hidden=!show;
+ if(show){tipEl.style.left=p.x/W*100+'%';tipEl.style.top=p.y/H*100+'%'}
+ const k=stageOf(active);
+ $('pos').textContent=fmt(f>1e-6?n+1:n);tl.value=n;tl.setAttribute('aria-valuetext',fmt(n)+' 笔，共 '+fmt(N)+' 笔');
+ stageSel.value=n>=N&&!playing&&!single?'end':String(k);
+ $('stageName').textContent=n>=N?'完成':n===0?'空白画布':stages[k][1];
+ $('swatch').style.background='#'+S[active][0];
+ $('info').textContent=n>=N?`共 ${fmt(N)} 笔 · ${stages.length} 个阶段`:`第 ${fmt(active+1)} 笔 · ${KIND[g.kind]} · 宽 ${g.w.toFixed(1)}`;
+ $('prev').disabled=pos<=0;$('next').disabled=pos>=N;
+ $('play').textContent=playing||single?'暂停':n>=N?'从头回放':n===0?'开始回放':'继续回放';
+ if(n>=N)lensAt(W*.5,H*.42,90,false);else lensAt(p.x,p.y,Math.max(36,Math.min(110,g.len*1.2+g.w*4)),show);
+}
+function halt(){playing=false;single=false;lastT=null;cancelAnimationFrame(raf)}
+function speed(){return rate.value==='tour'?N/60:Number(rate.value)}
+function tick(now){
+ if(!playing&&!single)return;if(lastT===null)lastT=now;
+ const dt=Math.min((now-lastT)/1000,.1);lastT=now;
+ const end=single?singleEnd:N,sp=single?Math.min(speed(),1.2):speed(),v=Math.min(end,pos+dt*sp);
+ if(v>=end)halt();draw(v);if(playing||single)raf=requestAnimationFrame(tick);
+}
+function toggle(){if(!ready)return;if(playing||single){halt();draw(pos);return}if(pos>=N)draw(0);playing=true;lastT=null;draw(pos);raf=requestAnimationFrame(tick)}
+function step(){if(!ready)return;const was=single,end=singleEnd;halt();if(was)draw(end);if(pos>=N)return;
+ singleEnd=Math.min(N,Math.floor(pos+1e-7)+1);single=true;draw(pos);raf=requestAnimationFrame(tick)}
+function locate(n){if(!ready)return;halt();draw(n)}
+function back(){locate(Math.max(0,Math.ceil(pos-1e-7)-1))}
+// Facts and stage list.
+for(const [k,v] of meta.facts){const dt=document.createElement('dt'),dd=document.createElement('dd');dt.textContent=k;dd.innerHTML=v;$('facts').append(dt,dd)}
+stages.forEach((s,i)=>stageSel.add(new Option(s[1],String(i))));stageSel.add(new Option('完成画面','end'));
+$('total').textContent=fmt(N);tl.max=N;
+const controls=[...document.querySelectorAll('.panel button,.panel select,.panel input')];
+controls.forEach(c=>c.disabled=true);
+$('home').onclick=()=>locate(0);$('play').onclick=toggle;$('prev').onclick=back;$('next').onclick=step;
+tl.oninput=()=>locate(Number(tl.value));
+stageSel.onchange=()=>{const v=stageSel.value;if(v==='end'){locate(N);return}locate(stages[Number(v)][0]);step()};
+addEventListener('keydown',e=>{
+ if(e.altKey||e.ctrlKey||e.metaKey||['INPUT','SELECT'].includes(e.target.tagName))return;
+ if(!['Space','ArrowLeft','ArrowRight','Home','End'].includes(e.code))return;e.preventDefault();
+ ({Space:toggle,ArrowLeft:back,ArrowRight:step,Home:()=>locate(0),End:()=>locate(N)})[e.code]()});
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&(playing||single)){halt();draw(pos)}});
+addEventListener('resize',()=>{if(ready)draw(pos)});
+// First paint: lay down every stroke in slices so the page stays responsive, then show the finished canvas.
+ground();
+const exportMode=location.hash==='#export';
+function finish(){ready=true;controls.forEach(c=>c.disabled=false);$('loading').hidden=true;draw(N);window.__done=true}
+if(exportMode){document.body.classList.add('export');seek(N);
+ bctx.save();bctx.setTransform(1,0,0,1,0,0);bctx.drawImage(grain,0,0);bctx.restore();grain.hidden=true;
+ const out=document.createElement('pre');out.id='png';out.textContent=base.toDataURL('image/png');document.body.append(out);window.__done=true}
+else (function slice(){const t0=performance.now();while(committed<N&&performance.now()-t0<30)seek(Math.min(N,committed+200));
+ $('loading').textContent=`正在铺画面 ${Math.floor(committed/N*100)}%`;if(committed<N)setTimeout(slice,0);else finish()})();
+</script>
