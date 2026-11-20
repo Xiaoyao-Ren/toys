@@ -34,8 +34,8 @@ If previews work but typing is silent, click **Check status** to check permissio
 You need Apple Command Line Tools and Python 3. No third-party runtime is bundled with the app. The `cryptography` Python package is only needed to create your local signing identity once.
 
 ```sh
-git clone https://github.com/Xiaoyao-Ren/KeyTone.git
-cd KeyTone
+git clone https://github.com/Xiaoyao-Ren/toys.git
+cd toys/keytone
 xcode-select --install  # Skip if Command Line Tools are already installed.
 python3 -m venv .venv
 source .venv/bin/activate

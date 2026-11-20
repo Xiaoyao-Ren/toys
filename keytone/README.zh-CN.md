@@ -34,8 +34,8 @@
 需要 Apple Command Line Tools 和 Python 3。应用不捆绑第三方运行时；Python 的 `cryptography` 包只用于首次创建本地签名身份。
 
 ```sh
-git clone https://github.com/Xiaoyao-Ren/KeyTone.git
-cd KeyTone
+git clone https://github.com/Xiaoyao-Ren/toys.git
+cd toys/keytone
 xcode-select --install  # 已安装 Command Line Tools 时跳过。
 python3 -m venv .venv
 source .venv/bin/activate
