@@ -1,0 +1,33 @@
+# Build output and local installation
+dist/
+.build/
+build/
+*.app/
+*.app.zip
+*.dmg
+
+# macOS / editors
+.DS_Store
+._*
+.idea/
+.vscode/
+xcuserdata/
+*.xcuserstate
+
+# Credentials and local configuration
+.env
+.env.*
+!.env.example
+*.p12
+*.pfx
+*.pem
+*.key
+*.mobileprovision
+*.local.json
+*.local.plist
+
+# Diagnostics / temporary files
+*.log
+*.sample
+*.ips
+*.tmp
