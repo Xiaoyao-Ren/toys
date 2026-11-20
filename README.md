@@ -12,7 +12,7 @@ Small things I make, one folder each.
 |---|---|---|
 | [`keytone/`](keytone/) | Plays mechanical keyboard sounds as you type. 10 recorded keyboards, with separate sounds for Tab, Shift, Enter, Space and more. | macOS 13+, Apple Silicon |
 | [`cursorlingo/`](cursorlingo/) | Double-tap Option over a foreign word to get a Chinese translation that fits the sentence it is in. Uses on-device OCR and an LLM API you choose. | macOS 27+ |
-| [`brushlog/`](brushlog/) | Oil paintings made by AI models (Claude and Codex), with every brushstroke recorded. Open a page to replay the painting one stroke at a time. | Any recent browser |
+| [`brushlog/`](brushlog/) | Oil paintings made by AI models (Claude and Codex), with every brushstroke recorded. Open a page to replay the painting one stroke at a time. [Gallery](https://xiaoyao-ren.github.io/toys/brushlog/) | Any recent browser |
 
 ### Using one
 
@@ -39,7 +39,7 @@ Each folder has its own license file. Anything without one is under the [MIT lic
 |---|---|---|
 | [`keytone/`](keytone/) | 打字时发出机械键盘的声音。内置 10 种录好的键盘声，Tab、Shift、回车、空格等键有单独的声音。 | macOS 13 以上，Apple 芯片 |
 | [`cursorlingo/`](cursorlingo/) | 鼠标停在外文词上，双击 Option，弹出结合所在句子的中文翻译和解释。用本机 OCR 识别文字，翻译用自己配置的大模型接口。 | macOS 27 以上 |
-| [`brushlog/`](brushlog/) | AI（Claude 和 Codex）画的数字油画，每一笔都记了下来。打开页面就能一笔一笔回放作画过程。 | 较新的浏览器 |
+| [`brushlog/`](brushlog/) | AI（Claude 和 Codex）画的数字油画，每一笔都记了下来。打开页面就能一笔一笔回放作画过程。[在线看](https://xiaoyao-ren.github.io/toys/brushlog/) | 较新的浏览器 |
 
 ### 怎么用
 

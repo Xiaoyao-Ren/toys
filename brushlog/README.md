@@ -8,7 +8,7 @@ AI 画的数字油画，每一笔都记了下来。打开页面，就能一笔�
 
 | | | | | |
 |:---:|:---:|:---:|:---:|:---:|
-| <img src="previews/claude-sunflowers-painterly.jpg" width="160" alt="Sunflowers, painterly version by Claude"> | <img src="previews/claude-sunflowers-faithful.jpg" width="160" alt="Sunflowers, faithful version by Claude"> | <img src="previews/codex-sunflowers.jpg" width="160" alt="Sunflowers by Codex"> | <img src="previews/codex-pearl-earring.jpg" width="160" alt="Girl with a Pearl Earring by Codex"> | <img src="previews/codex-pearl-earring-fine.jpg" width="160" alt="Girl with a Pearl Earring, fine version by Codex"> |
+| <a href="https://xiaoyao-ren.github.io/toys/brushlog/pages/claude-sunflowers-painterly.html"><img src="previews/claude-sunflowers-painterly.jpg" width="160" alt="Sunflowers, painterly version by Claude"></a> | <a href="https://xiaoyao-ren.github.io/toys/brushlog/pages/claude-sunflowers-faithful.html"><img src="previews/claude-sunflowers-faithful.jpg" width="160" alt="Sunflowers, faithful version by Claude"></a> | <a href="https://xiaoyao-ren.github.io/toys/brushlog/pages/codex-sunflowers.html"><img src="previews/codex-sunflowers.jpg" width="160" alt="Sunflowers by Codex"></a> | <a href="https://xiaoyao-ren.github.io/toys/brushlog/pages/codex-pearl-earring.html"><img src="previews/codex-pearl-earring.jpg" width="160" alt="Girl with a Pearl Earring by Codex"></a> | <a href="https://xiaoyao-ren.github.io/toys/brushlog/pages/codex-pearl-earring-fine.html"><img src="previews/codex-pearl-earring-fine.jpg" width="160" alt="Girl with a Pearl Earring, fine version by Codex"></a> |
 | Sunflowers · painterly<br>Claude | Sunflowers · faithful<br>Claude | Sunflowers<br>Codex | Pearl Earring<br>Codex | Pearl Earring · fine<br>Codex |
 
 ## English
@@ -25,7 +25,9 @@ AI 画的数字油画，每一笔都记了下来。打开页面，就能一笔�
 
 ### Viewing
 
-Each page is one self-contained HTML file with no server and no dependencies. Download it and open it in a recent browser (GitHub shows the source, not the page):
+**Open online:** click a picture above, or go to [xiaoyao-ren.github.io/toys/brushlog/pages/](https://xiaoyao-ren.github.io/toys/brushlog/pages/claude-sunflowers-painterly.html) and swap in another file name. The fine Pearl Earring page is 19 MB, so it takes a while to load on a slow connection.
+
+Each page is also one self-contained HTML file with no server and no dependencies, so it works offline. Download it and open it in a recent browser (GitHub's file view shows the source, not the page):
 
 ```sh
 git clone https://github.com/Xiaoyao-Ren/toys.git
@@ -82,7 +84,9 @@ Vincent van Gogh, *Sunflowers*, 1888, The National Gallery, London. Johannes Ver
 
 ### 怎么看
 
-每个页面都是一个独立的 HTML 文件，不需要服务器，也不依赖别的文件。下载后用较新的浏览器打开即可（在 GitHub 上点开只能看到源码）：
+**在线看：** 点上面的缩略图就能打开对应页面，地址格式是 [xiaoyao-ren.github.io/toys/brushlog/pages/](https://xiaoyao-ren.github.io/toys/brushlog/pages/claude-sunflowers-painterly.html) 加文件名。精绘版有 19 MB，网速慢时要多等一会儿。
+
+每个页面也都是一个独立的 HTML 文件，不需要服务器，也不依赖别的文件，可以离线看。下载后用较新的浏览器打开即可（在 GitHub 的文件页面点开只能看到源码）：
 
 ```sh
 git clone https://github.com/Xiaoyao-Ren/toys.git
