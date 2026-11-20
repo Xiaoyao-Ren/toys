@@ -1,14 +1,59 @@
 # toys
 
-Small things I make. One folder per thing.
+Small things I make, one folder each.
 
 我做的小东西，一样一个文件夹。
 
-| Folder | What it is |
-|---|---|
-| [`keytone/`](keytone/) | A tiny macOS menu bar app that gives your keyboard the sound of a mechanical keyboard. 让 Mac 键盘敲出机械键盘的声音。 |
-| [`cursorlingo/`](cursorlingo/) | Context-aware Chinese translations right under your cursor on macOS. 光标取词，结合语境给出中文翻译和解释。 |
+[English](#english) · [中文](#中文)
 
-Each folder has its own README and license. Anything without its own license is under the MIT license in [`LICENSE`](LICENSE).
+## English
 
-每个文件夹有自己的 README 和许可证；没有单独许可证的部分按根目录的 MIT 许可证。
+| Folder | What it does | Runs on |
+|---|---|---|
+| [`keytone/`](keytone/) | Plays mechanical keyboard sounds as you type. 10 recorded keyboards, with separate sounds for Tab, Shift, Enter, Space and more. | macOS 13+, Apple Silicon |
+| [`cursorlingo/`](cursorlingo/) | Double-tap Option over a foreign word to get a Chinese translation that fits the sentence it is in. Uses on-device OCR and an LLM API you choose. | macOS 27+ |
+
+### Using one
+
+Each folder is a self-contained project. Clone this repository, go into the folder, and follow its README:
+
+```sh
+git clone https://github.com/Xiaoyao-Ren/toys.git
+cd toys/keytone
+```
+
+The apps are built from source with the scripts in each folder. There are no prebuilt downloads yet.
+
+### History
+
+KeyTone and CursorLingo used to have their own repositories. They were moved here with their full commit history; the old repositories are archived.
+
+### License
+
+Each folder has its own license file. Anything without one is under the [MIT license](LICENSE).
+
+## 中文
+
+| 文件夹 | 做什么 | 运行环境 |
+|---|---|---|
+| [`keytone/`](keytone/) | 打字时发出机械键盘的声音。内置 10 种录好的键盘声，Tab、Shift、回车、空格等键有单独的声音。 | macOS 13 以上，Apple 芯片 |
+| [`cursorlingo/`](cursorlingo/) | 鼠标停在外文词上，双击 Option，弹出结合所在句子的中文翻译和解释。用本机 OCR 识别文字，翻译用自己配置的大模型接口。 | macOS 27 以上 |
+
+### 怎么用
+
+每个文件夹是一个独立的项目。克隆这个仓库，进到对应文件夹，按里面的 README 操作：
+
+```sh
+git clone https://github.com/Xiaoyao-Ren/toys.git
+cd toys/keytone
+```
+
+目前都需要用文件夹里的脚本从源码构建，还没有现成的安装包。
+
+### 来历
+
+KeyTone 和 CursorLingo 原来各有一个仓库，搬到这里时保留了全部提交记录，旧仓库已归档。
+
+### 许可证
+
+每个文件夹有自己的许可证文件；没有单独许可证的部分按根目录的 [MIT 许可证](LICENSE)。
