@@ -1,0 +1,500 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>流量监测</title>
+<style>
+:root {
+  --bg: #f5f5f3; --panel: #ffffff; --panel-2: #f0f0ed; --line: #e3e3de;
+  --text: #1d1d1b; --muted: #6f6f69; --faint: #a3a39c;
+  --down: #2f6fdf; --up: #e0882a; --proxy: #7a55d6; --direct: #2c9a6a;
+  --ok: #2c9a6a; --bad: #d4483b; --hover: #f4f4f1; --shadow: 0 1px 2px rgba(0,0,0,.05);
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #161615; --panel: #1f1f1d; --panel-2: #2a2a27; --line: #33332f;
+    --text: #ececea; --muted: #a2a29b; --faint: #6b6b65;
+    --down: #5b93f5; --up: #f0a04b; --proxy: #a283f0; --direct: #4cc28f;
+    --ok: #4cc28f; --bad: #f06b5e; --hover: #262624; --shadow: none;
+  }
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--text);
+  font: 14px/1.5 -apple-system, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; }
+.wrap { max-width: 1240px; margin: 0 auto; padding: 0 20px 48px; }
+header { display: flex; align-items: center; gap: 16px; padding: 18px 0 12px; flex-wrap: wrap; }
+h1 { font-size: 20px; margin: 0; font-weight: 650; letter-spacing: .5px; }
+.status { display: inline-flex; align-items: center; gap: 6px; color: var(--muted); font-size: 13px; }
+.dot { width: 8px; height: 8px; border-radius: 50%; background: var(--faint); }
+.dot.ok { background: var(--ok); box-shadow: 0 0 0 3px color-mix(in srgb, var(--ok) 20%, transparent); }
+.dot.bad { background: var(--bad); }
+.speed { margin-left: auto; display: flex; gap: 18px; font-variant-numeric: tabular-nums; font-size: 13px; }
+.speed b { font-weight: 600; font-size: 15px; }
+.speed .u { color: var(--up); } .speed .d { color: var(--down); }
+nav { display: flex; gap: 4px; border-bottom: 1px solid var(--line); margin-bottom: 16px; flex-wrap: wrap; }
+nav button { background: none; border: 0; padding: 10px 14px; font: inherit; color: var(--muted);
+  cursor: pointer; border-bottom: 2px solid transparent; margin-bottom: -1px; }
+nav button.on { color: var(--text); border-bottom-color: var(--text); font-weight: 600; }
+.bar { display: flex; gap: 8px; align-items: center; margin-bottom: 16px; flex-wrap: wrap; }
+.chips { display: inline-flex; background: var(--panel-2); border-radius: 8px; padding: 3px; }
+.chips button { border: 0; background: none; font: inherit; font-size: 13px; padding: 5px 12px;
+  border-radius: 6px; cursor: pointer; color: var(--muted); }
+.chips button.on { background: var(--panel); color: var(--text); box-shadow: var(--shadow); font-weight: 600; }
+input[type=search], select { font: inherit; font-size: 13px; padding: 6px 10px; border-radius: 8px;
+  border: 1px solid var(--line); background: var(--panel); color: var(--text); }
+input[type=search] { min-width: 260px; }
+.cards { display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px; margin-bottom: 16px; }
+.card { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px; box-shadow: var(--shadow); }
+.card .k { color: var(--muted); font-size: 12px; }
+.card .v { font-size: 22px; font-weight: 650; font-variant-numeric: tabular-nums; margin-top: 2px; }
+.card .s { color: var(--faint); font-size: 12px; margin-top: 2px; font-variant-numeric: tabular-nums; }
+.panel { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; box-shadow: var(--shadow); margin-bottom: 16px; }
+.panel > h2 { font-size: 14px; margin: 0; padding: 12px 16px; border-bottom: 1px solid var(--line);
+  display: flex; align-items: center; gap: 10px; font-weight: 600; }
+.panel > h2 .hint { color: var(--faint); font-weight: 400; font-size: 12px; margin-left: auto; }
+.grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.legend { display: inline-flex; gap: 12px; font-weight: 400; font-size: 12px; color: var(--muted); }
+.legend i { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 4px; vertical-align: -1px; }
+.chart { position: relative; padding: 10px 12px 6px; }
+.chart svg { display: block; width: 100%; height: 220px; }
+.tip { position: absolute; pointer-events: none; background: var(--text); color: var(--bg); font-size: 12px;
+  padding: 6px 9px; border-radius: 6px; white-space: nowrap; display: none; z-index: 5; font-variant-numeric: tabular-nums; }
+.list { max-height: 520px; overflow: auto; }
+.row { display: grid; grid-template-columns: 1fr auto; gap: 4px 12px; padding: 9px 16px; cursor: pointer;
+  border-bottom: 1px solid var(--line); }
+.row:last-child { border-bottom: 0; }
+.row:hover { background: var(--hover); }
+.row .n { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 500; }
+.row .t { font-variant-numeric: tabular-nums; font-weight: 600; text-align: right; }
+.row .m { color: var(--faint); font-size: 12px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.row .m2 { color: var(--faint); font-size: 12px; text-align: right; font-variant-numeric: tabular-nums; }
+.meter { grid-column: 1 / -1; height: 4px; background: var(--panel-2); border-radius: 2px; overflow: hidden; display: flex; }
+.meter span { display: block; height: 100%; }
+.tag { display: inline-block; font-size: 11px; padding: 0 6px; border-radius: 4px; background: var(--panel-2);
+  color: var(--muted); margin-left: 6px; font-weight: 400; vertical-align: 1px; }
+.tag.p { color: var(--proxy); background: color-mix(in srgb, var(--proxy) 13%, transparent); }
+.tag.d { color: var(--direct); background: color-mix(in srgb, var(--direct) 13%, transparent); }
+table { width: 100%; border-collapse: collapse; font-size: 13px; }
+th, td { text-align: left; padding: 7px 10px; border-bottom: 1px solid var(--line); white-space: nowrap; }
+th { color: var(--muted); font-weight: 500; font-size: 12px; position: sticky; top: 0; background: var(--panel); z-index: 1; }
+td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
+td.host { max-width: 340px; overflow: hidden; text-overflow: ellipsis; }
+td.app { max-width: 200px; overflow: hidden; text-overflow: ellipsis; }
+tbody tr:hover { background: var(--hover); }
+tbody tr { cursor: pointer; }
+.tablewrap { overflow: auto; max-height: 70vh; }
+.empty { color: var(--faint); padding: 28px 16px; text-align: center; }
+.muted { color: var(--muted); } .faint { color: var(--faint); }
+.u { color: var(--up); } .d { color: var(--down); }
+.mask { position: fixed; inset: 0; background: rgba(0,0,0,.25); display: none; z-index: 10; }
+.drawer { position: fixed; top: 0; right: 0; bottom: 0; width: min(760px, 100%); background: var(--bg);
+  border-left: 1px solid var(--line); transform: translateX(100%); transition: transform .2s ease; z-index: 11; overflow: auto; }
+.drawer.open { transform: none; } .mask.open { display: block; }
+.drawer .head { position: sticky; top: 0; background: var(--bg); padding: 16px 20px 12px; border-bottom: 1px solid var(--line); z-index: 2; }
+.drawer .head h3 { margin: 0; font-size: 18px; word-break: break-all; padding-right: 40px; }
+.drawer .head .path { color: var(--faint); font-size: 12px; margin-top: 4px; word-break: break-all; }
+.drawer .close { position: absolute; right: 16px; top: 14px; border: 0; background: var(--panel-2); color: var(--text);
+  width: 30px; height: 30px; border-radius: 8px; cursor: pointer; font-size: 16px; }
+.drawer .body { padding: 16px 20px; }
+.drawer .cards { grid-template-columns: repeat(3, 1fr); }
+.note { color: var(--faint); font-size: 12px; margin-top: 8px; line-height: 1.7; }
+.foot { color: var(--faint); font-size: 12px; margin-top: 24px; line-height: 1.8; }
+.hidden { display: none !important; }
+@media (max-width: 900px) {
+  .cards { grid-template-columns: repeat(2, 1fr); }
+  .grid2 { grid-template-columns: 1fr; }
+  input[type=search] { min-width: 0; width: 100%; }
+  .speed { margin-left: 0; }
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>流量监测</h1>
+    <span class="status"><span class="dot" id="dot"></span><span id="statusText">连接中…</span></span>
+    <div class="speed">
+      <span>上传 <b class="u" id="spU">0 B/s</b></span>
+      <span>下载 <b class="d" id="spD">0 B/s</b></span>
+      <span class="muted">活动连接 <b id="spN">0</b></span>
+    </div>
+  </header>
+
+  <nav id="tabs">
+    <button data-tab="overview" class="on">概览</button>
+    <button data-tab="live">实时连接</button>
+    <button data-tab="log">连接记录</button>
+  </nav>
+
+  <div class="bar" id="rangeBar">
+    <div class="chips" id="ranges">
+      <button data-r="today" class="on">今天</button>
+      <button data-r="yesterday">昨天</button>
+      <button data-r="7d">近 7 天</button>
+      <button data-r="30d">近 30 天</button>
+      <button data-r="all">全部</button>
+    </div>
+    <span class="faint" id="rangeText"></span>
+  </div>
+
+  <!-- 概览 -->
+  <section id="tab-overview">
+    <div class="cards">
+      <div class="card"><div class="k">总流量</div><div class="v" id="cTotal">—</div><div class="s" id="cConns"></div></div>
+      <div class="card"><div class="k">下载</div><div class="v d" id="cDown">—</div></div>
+      <div class="card"><div class="k">上传</div><div class="v u" id="cUp">—</div></div>
+      <div class="card"><div class="k">走代理</div><div class="v" style="color:var(--proxy)" id="cProxy">—</div><div class="s" id="cProxyP"></div></div>
+      <div class="card"><div class="k">直连</div><div class="v" style="color:var(--direct)" id="cDirect">—</div><div class="s" id="cDirectP"></div></div>
+    </div>
+    <div class="panel">
+      <h2>流量趋势 <span class="legend"><span><i style="background:var(--down)"></i>下载</span><span><i style="background:var(--up)"></i>上传</span></span><span class="hint" id="trendHint"></span></h2>
+      <div class="chart" id="chart"></div>
+    </div>
+    <div class="grid2">
+      <div class="panel">
+        <h2>按应用 <span class="hint">点击查看它访问了哪些网站</span></h2>
+        <div class="list" id="appList"></div>
+      </div>
+      <div class="panel">
+        <h2>按域名 <span class="hint">点击查看是哪些应用在访问</span></h2>
+        <div class="list" id="hostList"></div>
+      </div>
+    </div>
+    <div class="panel">
+      <h2>按节点 / 出口 <span class="hint">DIRECT = 直连，不经过代理</span></h2>
+      <div class="list" id="nodeList"></div>
+    </div>
+  </section>
+
+  <!-- 实时 -->
+  <section id="tab-live" class="hidden">
+    <div class="bar"><input type="search" id="liveQ" placeholder="筛选应用、域名、节点…"><span class="faint">每秒刷新，按当前速度排序</span></div>
+    <div class="panel"><div class="tablewrap">
+      <table>
+        <thead><tr><th>应用</th><th>域名 / 地址</th><th>节点</th><th>规则</th><th class="num">上传速度</th><th class="num">下载速度</th><th class="num">已上传</th><th class="num">已下载</th><th class="num">时长</th></tr></thead>
+        <tbody id="liveBody"></tbody>
+      </table>
+    </div></div>
+  </section>
+
+  <!-- 记录 -->
+  <section id="tab-log" class="hidden">
+    <div class="bar">
+      <input type="search" id="logQ" placeholder="搜索应用、进程、域名、IP、节点、规则…">
+      <select id="logOrder"><option value="time">按时间排序</option><option value="traffic">按流量排序</option></select>
+      <span class="faint" id="logCount"></span>
+    </div>
+    <div class="panel"><div class="tablewrap">
+      <table>
+        <thead><tr><th>开始时间</th><th>应用</th><th>进程</th><th>域名 / 地址</th><th>端口</th><th>节点</th><th>规则</th><th class="num">上传</th><th class="num">下载</th><th class="num">时长</th></tr></thead>
+        <tbody id="logBody"></tbody>
+      </table>
+    </div></div>
+  </section>
+
+  <div class="foot" id="foot"></div>
+</div>
+
+<div class="mask" id="mask"></div>
+<aside class="drawer" id="drawer">
+  <div class="head"><h3 id="dTitle"></h3><div class="path" id="dPath"></div><button class="close" id="dClose" title="关闭">✕</button></div>
+  <div class="body" id="dBody"></div>
+</aside>
+<div class="tip" id="tip"></div>
+
+<script>
+"use strict";
+const $ = (id) => document.getElementById(id);
+const state = { tab: "overview", range: "today", first: null, live: null };
+
+function esc(s) { return String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c])); }
+function fmtB(n) {
+  n = Number(n) || 0;
+  const u = ["B", "KB", "MB", "GB", "TB"]; let i = 0;
+  while (n >= 1024 && i < u.length - 1) { n /= 1024; i++; }
+  return (i === 0 ? n.toFixed(0) : n >= 100 ? n.toFixed(0) : n >= 10 ? n.toFixed(1) : n.toFixed(2)) + " " + u[i];
+}
+const fmtS = (n) => fmtB(n) + "/s";
+function fmtDur(sec) {
+  sec = Math.max(0, Math.round(sec));
+  if (sec < 60) return sec + " 秒";
+  if (sec < 3600) return Math.floor(sec / 60) + " 分 " + (sec % 60) + " 秒";
+  if (sec < 86400) return Math.floor(sec / 3600) + " 小时 " + Math.floor(sec % 3600 / 60) + " 分";
+  return Math.floor(sec / 86400) + " 天 " + Math.floor(sec % 86400 / 3600) + " 小时";
+}
+const pad = (n) => String(n).padStart(2, "0");
+function fmtTime(ts, withDate) {
+  const d = new Date(ts * 1000);
+  const t = pad(d.getHours()) + ":" + pad(d.getMinutes()) + ":" + pad(d.getSeconds());
+  return withDate ? (d.getMonth() + 1) + "-" + pad(d.getDate()) + " " + t : t;
+}
+const ymd = (d) => d.getFullYear() + "-" + pad(d.getMonth() + 1) + "-" + pad(d.getDate());
+function nodeName(n) { return n === "DIRECT" ? "直连" : n === "REJECT" || n === "REJECT-DROP" ? "拦截" : (n || "—"); }
+function nodeTag(n) {
+  if (!n) return "";
+  const cls = n === "DIRECT" ? "d" : (n.startsWith("REJECT") ? "" : "p");
+  return `<span class="tag ${cls}">${esc(nodeName(n))}</span>`;
+}
+async function get(path, params) {
+  const q = new URLSearchParams(params || {}).toString();
+  const r = await fetch(path + (q ? "?" + q : ""));
+  if (!r.ok) throw new Error("HTTP " + r.status);
+  return r.json();
+}
+
+// ---------- 时间范围 ----------
+function rangeOf(key) {
+  const now = new Date(); const mid = new Date(now); mid.setHours(0, 0, 0, 0);
+  const day = 86400;
+  const t0 = mid.getTime() / 1000;
+  const nowS = now.getTime() / 1000 + 60;
+  switch (key) {
+    case "today": return { from: t0, to: t0 + day, bucket: "hour", label: "今天" };
+    case "yesterday": return { from: t0 - day, to: t0, bucket: "hour", label: "昨天" };
+    case "7d": return { from: t0 - 6 * day, to: nowS, bucket: "day", label: "近 7 天" };
+    case "30d": return { from: t0 - 29 * day, to: nowS, bucket: "day", label: "近 30 天" };
+    default: {
+      let f = state.first ? new Date(state.first * 1000) : new Date(t0 * 1000);
+      f.setHours(0, 0, 0, 0);
+      return { from: f.getTime() / 1000, to: nowS, bucket: "day", label: "全部" };
+    }
+  }
+}
+
+// ---------- 柱状图 ----------
+function drawChart(el, points, r) {
+  const slots = [];
+  if (r.bucket === "hour") {
+    const map = new Map(points.map(p => [p[0], p]));
+    for (let t = r.from; t < r.to; t += 3600) {
+      const p = map.get(t) || [t, 0, 0];
+      slots.push({ label: pad(new Date(t * 1000).getHours()) + ":00", up: p[1], down: p[2], tip: fmtTime(t, true).slice(0, -3) });
+    }
+  } else {
+    const map = new Map(points.map(p => [p[0], p]));
+    const d = new Date(r.from * 1000); const end = new Date(r.to * 1000);
+    while (d <= end) {
+      const k = ymd(d); const p = map.get(k) || [k, 0, 0];
+      slots.push({ label: (d.getMonth() + 1) + "/" + d.getDate(), up: p[1], down: p[2], tip: k });
+      d.setDate(d.getDate() + 1);
+    }
+  }
+  const W = el.clientWidth - 24 || 800, H = 220, padL = 56, padB = 22, padT = 8;
+  const max = Math.max(1, ...slots.map(s => s.up + s.down));
+  const nice = niceMax(max);
+  const bw = (W - padL) / Math.max(1, slots.length);
+  const ih = H - padB - padT;
+  let svg = `<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none">`;
+  for (let i = 0; i <= 4; i++) {
+    const y = padT + ih - ih * i / 4;
+    svg += `<line x1="${padL}" x2="${W}" y1="${y}" y2="${y}" stroke="var(--line)" stroke-width="1"/>`;
+    svg += `<text x="${padL - 8}" y="${y + 4}" text-anchor="end" font-size="11" fill="var(--faint)">${fmtB(nice * i / 4)}</text>`;
+  }
+  const every = Math.ceil(slots.length / Math.max(1, Math.floor((W - padL) / 48)));
+  slots.forEach((s, i) => {
+    const x = padL + i * bw + bw * 0.15, w = Math.max(1, bw * 0.7);
+    const hd = ih * s.down / nice, hu = ih * s.up / nice;
+    const yb = padT + ih;
+    svg += `<rect x="${x}" y="${yb - hd}" width="${w}" height="${hd}" fill="var(--down)" rx="1.5"/>`;
+    svg += `<rect x="${x}" y="${yb - hd - hu}" width="${w}" height="${hu}" fill="var(--up)" rx="1.5"/>`;
+    svg += `<rect class="hit" data-i="${i}" x="${padL + i * bw}" y="${padT}" width="${bw}" height="${ih}" fill="transparent"/>`;
+    if (i % every === 0) svg += `<text x="${padL + i * bw + bw / 2}" y="${H - 6}" text-anchor="middle" font-size="11" fill="var(--faint)">${s.label}</text>`;
+  });
+  svg += `</svg>`;
+  el.innerHTML = svg;
+  const tip = $("tip");
+  el.querySelectorAll(".hit").forEach(h => {
+    h.addEventListener("mousemove", (e) => {
+      const s = slots[+h.dataset.i];
+      tip.innerHTML = `${esc(s.tip)}<br>下载 ${fmtB(s.down)}　上传 ${fmtB(s.up)}`;
+      tip.style.display = "block";
+      tip.style.position = "fixed";
+      tip.style.left = Math.min(e.clientX + 12, window.innerWidth - tip.offsetWidth - 8) + "px";
+      tip.style.top = Math.max(4, e.clientY - 48) + "px";
+    });
+    h.addEventListener("mouseleave", () => { tip.style.display = "none"; });
+  });
+}
+function niceMax(v) {
+  const p = Math.pow(1024, Math.max(0, Math.floor(Math.log(v) / Math.log(1024))));
+  const n = v / p;
+  const mag = Math.pow(10, Math.floor(Math.log10(n)));
+  for (const s of [1, 1.5, 2, 2.5, 3, 4, 5, 6, 8, 10]) if (s * mag >= n) return s * mag * p;
+  return v;
+}
+
+// ---------- 排行列表 ----------
+function rankList(el, rows, opt) {
+  if (!rows.length) { el.innerHTML = `<div class="empty">这个时间段还没有数据</div>`; return; }
+  const max = Math.max(...rows.map(r => r.up + r.down)) || 1;
+  el.innerHTML = rows.map((r, i) => {
+    const tot = r.up + r.down;
+    const wd = 100 * r.down / max, wu = 100 * r.up / max;
+    return `<div class="row" data-i="${i}">
+      <div class="n">${esc(opt.name ? opt.name(r) : r.name || "—")}${opt.tags ? opt.tags(r) : ""}</div>
+      <div class="t">${fmtB(tot)}</div>
+      <div class="m">${opt.meta ? opt.meta(r) : ""}</div>
+      <div class="m2"><span class="d">↓ ${fmtB(r.down)}</span>　<span class="u">↑ ${fmtB(r.up)}</span></div>
+      <div class="meter"><span style="width:${wd}%;background:var(--down)"></span><span style="width:${wu}%;background:var(--up)"></span></div>
+    </div>`;
+  }).join("");
+  if (opt.click) el.querySelectorAll(".row").forEach(x => x.addEventListener("click", () => opt.click(rows[+x.dataset.i])));
+}
+function nodesTags(s) { return (s || "").split(",").filter(Boolean).slice(0, 3).map(nodeTag).join(""); }
+
+// ---------- 概览 ----------
+async function loadOverview() {
+  const r = rangeOf(state.range);
+  $("rangeText").textContent = r.bucket === "hour" ? ymd(new Date(r.from * 1000)) : ymd(new Date(r.from * 1000)) + " 至 " + ymd(new Date(Math.min(r.to, Date.now() / 1000) * 1000));
+  const [ov, tr] = await Promise.all([get("/api/overview", r), get("/api/trend", r)]);
+  if (ov.first && !state.first) state.first = ov.first;
+  const total = ov.total[0] + ov.total[1];
+  $("cTotal").textContent = fmtB(total);
+  $("cConns").textContent = ov.conns ? `共 ${ov.conns.toLocaleString()} 条连接` : "";
+  $("cDown").textContent = fmtB(ov.total[1]);
+  $("cUp").textContent = fmtB(ov.total[0]);
+  const pv = ov.proxy[0] + ov.proxy[1], dv = ov.direct[0] + ov.direct[1];
+  $("cProxy").textContent = fmtB(pv); $("cDirect").textContent = fmtB(dv);
+  $("cProxyP").textContent = total ? `占 ${(100 * pv / total).toFixed(1)}%` : "";
+  $("cDirectP").textContent = total ? `占 ${(100 * dv / total).toFixed(1)}%` : "";
+  $("trendHint").textContent = r.bucket === "hour" ? "按小时" : "按天";
+  drawChart($("chart"), tr.points, r);
+  rankList($("appList"), ov.apps, {
+    meta: (x) => `${x.hosts} 个域名 · ${x.conns.toLocaleString()} 条连接`,
+    click: (x) => openDetail("app", x.name),
+  });
+  rankList($("hostList"), ov.hosts, {
+    tags: (x) => nodesTags(x.nodes),
+    meta: (x) => `${x.apps} 个应用访问过`,
+    click: (x) => openDetail("host", x.name),
+  });
+  rankList($("nodeList"), ov.nodes, { name: (x) => nodeName(x.name) });
+}
+
+// ---------- 详情抽屉 ----------
+async function openDetail(kind, name) {
+  const r = rangeOf(state.range);
+  $("dTitle").textContent = name || "—";
+  $("dPath").textContent = (kind === "app" ? "应用" : "域名") + " · " + r.label;
+  $("dBody").innerHTML = `<div class="empty">加载中…</div>`;
+  $("drawer").classList.add("open"); $("mask").classList.add("open");
+  const params = Object.assign({ kind, name }, r);
+  const [d, tr] = await Promise.all([
+    get("/api/detail", params),
+    get("/api/trend", Object.assign({ [kind]: name }, r)),
+  ]);
+  if (d.path) $("dPath").textContent = d.path + " · " + r.label;
+  const tot = d.total[0] + d.total[1];
+  const otherTitle = kind === "app" ? "访问的域名" : "访问它的应用";
+  $("dBody").innerHTML = `
+    <div class="cards">
+      <div class="card"><div class="k">总流量</div><div class="v">${fmtB(tot)}</div><div class="s">${d.conns.length >= 300 ? "300+" : d.conns.length} 条连接</div></div>
+      <div class="card"><div class="k">下载</div><div class="v d">${fmtB(d.total[1])}</div></div>
+      <div class="card"><div class="k">上传</div><div class="v u">${fmtB(d.total[0])}</div></div>
+    </div>
+    <div class="panel"><h2>流量趋势</h2><div class="chart" id="dChart"></div></div>
+    <div class="panel"><h2>${otherTitle}</h2><div class="list" id="dOthers"></div></div>
+    <div class="grid2">
+      <div class="panel"><h2>走的节点</h2><div class="list" id="dNodes"></div></div>
+      <div class="panel"><h2>${kind === "app" ? "具体进程" : "进程"}</h2><div class="list" id="dProcs"></div></div>
+    </div>
+    <div class="panel"><h2>连接明细 <span class="hint">最近 300 条</span></h2><div class="tablewrap">
+      <table><thead><tr><th>开始时间</th><th>${kind === "app" ? "域名 / 地址" : "应用"}</th><th>端口</th><th>节点</th><th>规则</th><th class="num">上传</th><th class="num">下载</th><th class="num">时长</th></tr></thead>
+      <tbody>${d.conns.map(c => `<tr title="${esc(c.chains)}">
+        <td>${fmtTime(c.start, r.bucket !== "hour")}</td>
+        <td class="host">${esc(kind === "app" ? c.host || c.dst : c.app)}</td>
+        <td>${esc(c.network)}/${esc(c.port)}</td><td>${nodeTag(c.node)}</td>
+        <td class="muted">${esc(c.rule)}${c.payload ? " · " + esc(c.payload) : ""}</td>
+        <td class="num">${fmtB(c.up)}</td><td class="num">${fmtB(c.down)}</td>
+        <td class="num muted">${fmtDur(c.last_seen - c.start)}${c.closed ? "" : " · 进行中"}</td></tr>`).join("") ||
+        `<tr><td colspan="8" class="empty">没有连接明细</td></tr>`}</tbody></table></div></div>`;
+  drawChart($("dChart"), tr.points, r);
+  rankList($("dOthers"), d.others, {
+    tags: (x) => nodesTags(x.nodes),
+    click: (x) => openDetail(kind === "app" ? "host" : "app", x.name),
+  });
+  rankList($("dNodes"), d.nodes, { name: (x) => nodeName(x.name) });
+  rankList($("dProcs"), d.processes, { name: (x) => x.name || "（未识别）" });
+  $("drawer").scrollTop = 0;
+}
+function closeDetail() { $("drawer").classList.remove("open"); $("mask").classList.remove("open"); }
+$("dClose").onclick = closeDetail; $("mask").onclick = closeDetail;
+document.addEventListener("keydown", (e) => { if (e.key === "Escape") closeDetail(); });
+
+// ---------- 实时 ----------
+async function pollLive() {
+  try {
+    const l = await get("/api/live");
+    state.live = l;
+    $("dot").className = "dot " + (l.ok ? "ok" : "bad");
+    $("statusText").textContent = l.ok ? "正在记录" : "未连接到 Clash（会自动重试）";
+    $("spU").textContent = fmtS(l.speed[0]); $("spD").textContent = fmtS(l.speed[1]);
+    $("spN").textContent = l.count || 0;
+    $("foot").innerHTML = `数据来源：Clash Verge 内核（只读）· 记录开始于 ${state.first ? ymd(new Date(state.first * 1000)) : "—"} · 数据库 ${fmtB(l.db_size)}<br>
+      说明：只统计经过 Clash 的流量。「未归属」是不到 1 秒就结束的短连接，或连接关闭前最后一小段，没法对应到具体应用。`;
+    if (state.tab === "live") renderLive();
+  } catch (e) {
+    $("dot").className = "dot bad"; $("statusText").textContent = "监测程序没有运行";
+  }
+}
+function renderLive() {
+  const l = state.live; if (!l) return;
+  const q = $("liveQ").value.trim().toLowerCase();
+  const now = Date.now() / 1000;
+  const rows = l.conns.filter(c => !q || [c.app, c.process, c.host, c.node, c.rule].join(" ").toLowerCase().includes(q));
+  $("liveBody").innerHTML = rows.map(c => `<tr title="${esc(c.chains)}">
+    <td class="app">${esc(c.app)}</td><td class="host">${esc(c.host)}<span class="faint">:${esc(c.port)}</span></td>
+    <td>${nodeTag(c.node)}</td><td class="muted">${esc(c.rule)}</td>
+    <td class="num u">${c.su ? fmtS(c.su) : ""}</td><td class="num d">${c.sd ? fmtS(c.sd) : ""}</td>
+    <td class="num">${fmtB(c.up)}</td><td class="num">${fmtB(c.down)}</td><td class="num muted">${fmtDur(now - c.start)}</td></tr>`).join("") ||
+    `<tr><td colspan="9" class="empty">${l.ok ? "当前没有连接" : "未连接到 Clash"}</td></tr>`;
+}
+$("liveQ").addEventListener("input", renderLive);
+
+// ---------- 连接记录 ----------
+let logTimer;
+async function loadLog() {
+  const r = rangeOf(state.range);
+  const d = await get("/api/conns", Object.assign({ q: $("logQ").value, order: $("logOrder").value, limit: 500 }, r));
+  $("logCount").textContent = `共 ${d.total.toLocaleString()} 条${d.total > 500 ? "，显示前 500 条" : ""}`;
+  $("logBody").innerHTML = d.rows.map((c, i) => `<tr data-i="${i}" title="${esc(c.chains)}">
+    <td>${fmtTime(c.start, r.bucket !== "hour")}</td><td class="app">${esc(c.app)}</td><td class="muted">${esc(c.process)}</td>
+    <td class="host">${esc(c.host || c.dst)}</td><td>${esc(c.network)}/${esc(c.port)}</td><td>${nodeTag(c.node)}</td>
+    <td class="muted">${esc(c.rule)}${c.payload ? " · " + esc(c.payload) : ""}</td>
+    <td class="num">${fmtB(c.up)}</td><td class="num">${fmtB(c.down)}</td>
+    <td class="num muted">${fmtDur(c.last_seen - c.start)}${c.closed ? "" : " · 进行中"}</td></tr>`).join("") ||
+    `<tr><td colspan="10" class="empty">没有符合条件的连接</td></tr>`;
+  $("logBody").querySelectorAll("tr[data-i]").forEach(tr => tr.addEventListener("click", () => openDetail("app", d.rows[+tr.dataset.i].app)));
+}
+$("logQ").addEventListener("input", () => { clearTimeout(logTimer); logTimer = setTimeout(loadLog, 250); });
+$("logOrder").addEventListener("change", loadLog);
+
+// ---------- 切换 ----------
+function refresh() {
+  if (state.tab === "overview") loadOverview().catch(console.error);
+  if (state.tab === "log") loadLog().catch(console.error);
+  if (state.tab === "live") renderLive();
+}
+$("tabs").addEventListener("click", (e) => {
+  const b = e.target.closest("button"); if (!b) return;
+  state.tab = b.dataset.tab;
+  document.querySelectorAll("#tabs button").forEach(x => x.classList.toggle("on", x === b));
+  for (const t of ["overview", "live", "log"]) $("tab-" + t).classList.toggle("hidden", t !== state.tab);
+  $("rangeBar").classList.toggle("hidden", state.tab === "live");
+  refresh();
+});
+$("ranges").addEventListener("click", (e) => {
+  const b = e.target.closest("button"); if (!b) return;
+  state.range = b.dataset.r;
+  document.querySelectorAll("#ranges button").forEach(x => x.classList.toggle("on", x === b));
+  refresh();
+});
+window.addEventListener("resize", () => { if (state.tab === "overview") loadOverview().catch(console.error); });
+
+pollLive(); setInterval(pollLive, 1000);
+refresh();
+setInterval(() => { if (state.tab === "overview" && !document.hidden) loadOverview().catch(console.error); }, 15000);
+</script>
+</body>
+</html>

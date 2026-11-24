@@ -13,6 +13,7 @@ Small things I make, one folder each.
 | [`keytone/`](keytone/) | Plays mechanical keyboard sounds as you type. 10 recorded keyboards, with separate sounds for Tab, Shift, Enter, Space and more. | macOS 13+, Apple Silicon |
 | [`cursorlingo/`](cursorlingo/) | Double-tap Option over a foreign word to get a Chinese translation that fits the sentence it is in. Uses on-device OCR and an LLM API you choose. | macOS 27+ |
 | [`brushlog/`](brushlog/) | Oil paintings made by AI models (Claude and Codex), with every brushstroke recorded. Open a page to replay the painting one stroke at a time. [Gallery](https://xiaoyao-ren.github.io/toys/brushlog/) | Any recent browser |
+| [`clash-traffic-monitor/`](clash-traffic-monitor/) | Records how much traffic each app, domain and proxy node uses, read from Clash Verge's core. Local SQLite plus a browser dashboard. | macOS with Clash Verge Rev |
 
 ### Using one
 
@@ -23,7 +24,7 @@ git clone https://github.com/Xiaoyao-Ren/toys.git
 cd toys/keytone
 ```
 
-The macOS apps are built from source with the scripts in each folder. There are no prebuilt downloads yet. Brushlog needs no build: its pages open directly in a browser.
+The macOS apps are built from source with the scripts in each folder. There are no prebuilt downloads yet. Clash Traffic Monitor is a Python script; its `install.sh` sets it up. Brushlog needs no build: its pages open directly in a browser.
 
 ### History
 
@@ -40,6 +41,7 @@ Each folder has its own license file. Anything without one is under the [MIT lic
 | [`keytone/`](keytone/) | 打字时发出机械键盘的声音。内置 10 种录好的键盘声，Tab、Shift、回车、空格等键有单独的声音。 | macOS 13 以上，Apple 芯片 |
 | [`cursorlingo/`](cursorlingo/) | 鼠标停在外文词上，双击 Option，弹出结合所在句子的中文翻译和解释。用本机 OCR 识别文字，翻译用自己配置的大模型接口。 | macOS 27 以上 |
 | [`brushlog/`](brushlog/) | AI（Claude 和 Codex）画的数字油画，每一笔都记了下来。打开页面就能一笔一笔回放作画过程。[在线看](https://xiaoyao-ren.github.io/toys/brushlog/) | 较新的浏览器 |
+| [`clash-traffic-monitor/`](clash-traffic-monitor/) | 从 Clash Verge 内核读数据，记录每个应用、每个域名、每个代理节点各用了多少流量，存在本机，用网页看。 | macOS，装了 Clash Verge Rev |
 
 ### 怎么用
 
@@ -50,7 +52,7 @@ git clone https://github.com/Xiaoyao-Ren/toys.git
 cd toys/keytone
 ```
 
-两个 macOS 应用目前都需要用文件夹里的脚本从源码构建，还没有现成的安装包。Brushlog 不用构建，页面直接用浏览器打开。
+两个 macOS 应用目前都需要用文件夹里的脚本从源码构建，还没有现成的安装包。Clash 流量监测是 Python 脚本，运行文件夹里的 `install.sh` 就装好。Brushlog 不用构建，页面直接用浏览器打开。
 
 ### 来历
 
