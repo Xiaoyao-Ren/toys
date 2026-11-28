@@ -1,0 +1,47 @@
+2026 年 12 月 4 日，德绍的包豪斯校舍落成满 100 年。
+
+白墙、平屋顶、一大面玻璃，这样的楼今天随处可见。可它是世界文化遗产。1938 年，纽约现代艺术博物馆的馆长写道：在建筑上，它是二十年代最重要的一座。它凭什么这么有名？
+
+片子先回到 1926 年以前，看看那时德国的学校长什么样，再用三维模型把校舍一处一处拆开看：
+· 一所学校为什么拆成五块高低不同的楼
+· 连桥怎样跨过公共道路，把两所学校连起来
+· 工坊的玻璃为什么能整片挂在骨架外面
+· 夹在教室中间的走廊，光从哪里来
+· 食堂、舞台和礼堂怎样共用一套空间
+· 一间间小宿舍，怎样既能一个人待着，又不跟大家隔开
+· 这么多玻璃，要付出什么代价
+最后回到开头那个问题，也讲到 1932 年学校被迫离开德绍以后的事。
+
+————————————
+
+关于画面
+· 三维模型是根据公开历史资料做的 1926 年空间关系重建，部分尺寸和细节是推定的，不是测绘图或修缮图。
+· 片中材质颜色只表示材料类型，不是核定的历史色号。开头的“今天的方盒子楼”是示意，不对应真实街区。
+· 原理图、标注、时间线和法古斯工厂线稿为本片自绘。
+
+历史图片
+· 学校明信片（1903—1913）：Brück & Sohn Kunstverlag Meißen，Wikimedia Commons，CC0
+· 德累斯顿-普劳恩王家师范学校：平面图 A. Nitzelnadel，1897；明信片 1905；Wikimedia Commons，公有领域
+· 法古斯工厂照片：Edmund Lill 摄，约 1912，Landesmuseum Oldenburg，CC BY-SA 3.0，via Wikimedia Commons。片中加了红框标注，带标注的画面同样按 CC BY-SA 3.0 提供。
+
+今天的照片
+· 开头三张：Michael Deutsch 摄（2019）、Gunnar Klack 摄（2020）、Leojng 摄（2019），均为 CC BY-SA 4.0，via Wikimedia Commons
+· 结尾夜景（2019）：Leojng 摄，CC BY-SA 4.0，via Wikimedia Commons
+· 封面照片（2020）：Gunnar Klack 摄，CC BY-SA 4.0，via Wikimedia Commons
+
+主要资料
+· Walter Gropius：Bauhausbauten Dessau，1930
+· Bauhaus Dessau Conservation Management Plan，2022
+· 包豪斯德绍基金会：包豪斯校舍介绍
+· Uwe Steinecke：工作室宿舍专题，萨克森-安哈尔特州文保局，2019
+· Robin Krause：Die Farbgebung des Bauhausgebäudes in Dessau，Architectus，2000
+· Monika Markgraf：包豪斯校舍节能改善研究；2020 年讲座整理
+· 《bauhaus》杂志 1926 年第 1 期；MoMA《Bauhaus 1919–1928》目录，1938
+· UNESCO：世界遗产 729 号；法古斯工厂列入名录的决定
+引文为本片自译。完整出处和链接见置顶评论。
+
+制作
+· 三维：Blender　动画与排版：Remotion　剪辑与编码：FFmpeg
+· 字体：Jost、Noto Sans SC（SIL Open Font License 1.1）
+· 配音：AI 合成（Qwen3-TTS，Apache-2.0）
+· 音乐：本片自制（FluidSynth，MuseScore_General 音色库）

@@ -1,0 +1,624 @@
+{
+  "about": [
+    "全片三维镜头表（2026-11-09 草稿）。预演和正式渲染都读这一份；改机位、改时长只改这里。",
+    "时长与 动画方案/脚本/script_data.json 一致，用 tools/sync_check.py 核对。2026-11-10 按定稿配音（1.7B）重排：时长由 动画方案/脚本/retime.py 写入，机位和动作时间按新旧时长等比缩放（×0.885—1.062），剪辑点对齐到一拍 15 帧；status 里的“预演已看（11-09）”是重排前看的，预演要重出。2026-11-24 按旁白 v3 的配音（配音/v3_1.7B_全片/）再重排一次，规则相同；S07c 材质各层时间按新词重对，新加 S08f。",
+    "坐标一律用 glTF 世界坐标（米，Y 向上）：地理北 = -X，西 = +Z。Codex 的“绘图坐标” [X, Y, Z] 换算为 [X-48, Y, Z-37]。",
+    "时间 t 一律是镜头内的秒数（从 0 开始）；帧 = round(t × 24) + 1。",
+    "机位写的是草稿，status 写明是否已预演确认。2026-11-24 起（旁白 v3）画面上不再打“示意”“推定”一类的确定性标签，原来的 tag 字段已删；哪些动作是示意、推定，写在分镜脚本的依据栏。",
+    "调色：所有三维底片在 Remotion 里统一加“微暖 B 档”（WarmGrade 组件），Blender 里不调，改色不用重渲。"
+  ],
+  "fps": 24,
+  "resolution": [1920, 1080],
+  "render": {
+    "engine": "CYCLES",
+    "samples": 64,
+    "denoise": "OIDN",
+    "film_transparent": true,
+    "view_transform": "AgX",
+    "look": "AgX - Medium High Contrast",
+    "max_bounces": 6,
+    "transparent_max_bounces": 24
+  },
+  "assets": {
+    "main": "assets/bauhaus_1926_round3.glb",
+    "site": "assets/site.glb",
+    "trees": "assets/trees.glb",
+    "auditorium": "assets/auditorium.glb",
+    "borrowed_light": "assets/borrowed_light.glb",
+    "borrowed_light_section": "assets/borrowed_light_section.glb",
+    "bridge_section": "assets/bridge_section_closed.glb",
+    "workshop_corner": "assets/workshop_nw_corner_face.glb",
+    "studio_room": "assets/studio_room.glb",
+    "city": "assets/city_boxes.glb"
+  },
+  "materials_library": "assets/Bauhaus_1926_neutral_materials.blend",
+  "lights": {
+    "exterior": {
+      "world": [0.90, 0.88, 0.84],
+      "world_strength": 0.45,
+      "sun_energy": 3.4,
+      "sun_angle_deg": 5,
+      "sun_color": [1.0, 0.96, 0.90],
+      "sun_from": [0.45, 0.62, 0.65],
+      "note": "与 S03 样片相同：太阳来自西南偏西、仰角约 38°，西面受光，北面在柔和阴影里。"
+    },
+    "interior": {
+      "world": [0.90, 0.88, 0.84],
+      "world_strength": 0.9,
+      "sun_energy": 2.2,
+      "sun_angle_deg": 7,
+      "sun_color": [1.0, 0.96, 0.88],
+      "sun_from": [0.45, 0.62, 0.65],
+      "note": "室内和剖切近景：环境光加强，避免室内死黑。是示意照明，不是 1926 年某一时刻的真实光照。"
+    },
+    "sunset": { "sky": { "strength": 0.12, "air": 1.0, "dust": 2.2, "ozone": 1.0, "altitude": 60 }, "sun_energy": 5.2, "sun_angle_deg": 1.2, "sun_color": [1.0, 0.6, 0.3], "sun_from": [0.895, 0.156, -0.417], "note": "片尾 S08e、S08f 的夕阳（2026-11-26，用户要求）：太阳仰角约 9°、在南偏东约 25°。方位是为画面定的示意光，不是按天文推算——真实的夕阳在西边，S08f 结尾机位在东边会整片背光、偏蓝（11-25 试过），所以把太阳放在镜头一路都能照亮楼面的方向。" },
+    "today": { "sky": { "strength": 0.09, "air": 1.0, "dust": 1.0, "ozone": 1.0, "altitude": 60 }, "sun_energy": 5.6, "sun_angle_deg": 0.6, "sun_color": [1.0, 0.95, 0.88], "sun_from": [0.45, 0.62, 0.65], "note": "开头 S00a、S00b 的晴天（2026-11-26）：Nishita 物理天空加暖色太阳，方向和 exterior 相同、仰角约 40°；配合 today_look 动作用。示意照明。" },
+    "late_afternoon": {
+      "sky": { "strength": 0.12, "air": 1.0, "dust": 1.0, "ozone": 1.0, "altitude": 60 },
+      "sun_energy": 4.0,
+      "sun_angle_deg": 1.2,
+      "sun_color": [1.0, 0.89, 0.76],
+      "sun_from": [0.193, 0.375, 0.907],
+      "note": "S07c 末尾的“真实光线”：太阳在西偏南（方位约 258°）、仰角约 22°，大致是德绍四月中或八月底下午四点半的斜阳；环境光用 Blender 的 Nishita 物理天空（强度 0.12 是按“直射比天空约 4:1”试渲定的）。是示意照明，不是按 1926 年某一天推算的光照。"
+    }
+  },
+  "shots": [
+    {
+      "id": "S00a",
+      "seconds": 11.875,
+      "what": "今天的校舍（有颜色、材质和太阳光，不是白模）放在一圈今天常见的方盒子楼中间，镜头低空慢慢掠过。",
+      "assets": ["main", "site", "trees", "city"],
+      "hide": [{ "name_contains": "site__L0__landscape__board" }],
+      "actions": [{ "type": "today_look" }],
+      "camera": {
+        "type": "orbit",
+        "center": [0, 0, 0],
+        "keys": [
+          { "t": 0, "az": 32, "dist": 175, "height": 38, "target_y": 2 },
+          { "t": 11.875, "az": 52, "dist": 150, "height": 30, "target_y": 3 }
+        ],
+        "lens": 45
+      },
+      "light": "today",
+      "status": "预演已看（11-09）；city 资产在 assets/city_boxes.glb（今天的常见楼，示意）；11-26 用户觉得开头纯白太单调，改成今天的外观（today_look 动作 + today 灯光），全段重渲"
+    },
+    {
+      "id": "S00b",
+      "seconds": 14.375,
+      "what": "周围的方盒子逐个沉下去，只留下校舍；镜头升高绕半圈。画面右侧留给引文卡，校舍放在左侧。",
+      "assets": ["main", "site", "trees", "city"],
+      "hide": [{ "name_contains": "site__L0__landscape__board" }],
+      "actions": [
+        { "type": "today_look", "ground_fade_to": [60, 110], "ground_fade_t": [1.5, 8.5] },
+        { "type": "sink_city", "t": [0.5, 6.7083], "depth": 40, "stagger": "由远到近" }
+      ],
+      "camera": {
+        "type": "orbit",
+        "center": [0, 0, 0],
+        "keys": [
+          { "t": 0, "az": 52, "dist": 150, "height": 30, "target_y": 3 },
+          { "t": 14.375, "az": 150, "dist": 200, "height": 85, "target_y": 0 }
+        ],
+        "lens": 45,
+        "shift_x": 0.16,
+        "shift_x_from": 0,
+        "shift_x_t": [0, 2.5]
+      },
+      "light": "today",
+      "status": "预演已看（11-09）；11-26 改成今天的外观（同 S00a），城市地面随方盒子楼下沉收到只剩场地；镜头横移 shift_x 改成开头 2.5 秒内从 0 过渡到 0.16，原来一切镜就横跳，看着像错位"
+    },
+    {
+      "id": "H0g",
+      "seconds": 8.75,
+      "what": "白模从纸面台面下升起（台面是遮罩平面，透明但挡住下面的部分），镜头随之抬高，一直升到 S01b 的起点。",
+      "assets": ["main", "site", "trees"],
+      "actions": [
+        { "type": "table_holdout", "y": 0.2, "size": 600 },
+        { "type": "move", "select": { "all_assets": true }, "t": [0, 5.8333], "from": [0, -24, 0], "to": [0, 0, 0], "ease": "out" }
+      ],
+      "camera": {
+        "type": "orbit",
+        "center": [0, 0, 0],
+        "keys": [
+          { "t": 0, "az": 150, "dist": 120, "height": 18, "target_y": 6 },
+          { "t": 8.75, "az": 150, "dist": 150, "height": 95, "target_y": 0 }
+        ],
+        "lens": 40
+      },
+      "light": "exterior",
+      "status": "预演已看（11-09）；明信片和平面图在 Remotion 里推到一边，与本底片同步"
+    },
+    {
+      "id": "S01b",
+      "seconds": 19.375,
+      "what": "接 H0g 的上升，鸟瞰，缓慢环绕约 30°。",
+      "assets": ["main", "site", "trees"],
+      "camera": {
+        "type": "orbit",
+        "center": [0, 0, 0],
+        "keys": [
+          { "t": 0, "az": 150, "dist": 150, "height": 95, "target_y": 0 },
+          { "t": 19.375, "az": 120, "dist": 145, "height": 90, "target_y": 0 }
+        ],
+        "lens": 40
+      },
+      "light": "exterior",
+      "status": "预演已看（11-09）"
+    },
+    {
+      "id": "S01c",
+      "seconds": 10,
+      "what": "相机停在 S01b 的终点。五个部分按旁白顺序依次抬起 4 米：工坊、市立职业学校、连桥、礼堂舞台食堂、工作室宿舍。",
+      "assets": ["main", "site", "trees"],
+      "actions": [
+        { "type": "move", "select": { "wing": "workshop" }, "t": [1.75, 2.45], "from": [0, 0, 0], "to": [0, 4, 0], "ease": "inout" },
+        { "type": "move", "select": { "wing": "technical_school" }, "t": [2.5, 3.2], "from": [0, 0, 0], "to": [0, 4, 0], "ease": "inout" },
+        { "type": "move", "select": { "wing": "administration_bridge" }, "t": [4.0, 4.7], "from": [0, 0, 0], "to": [0, 4, 0], "ease": "inout" },
+        { "type": "move", "select": { "wing": "festive_area" }, "t": [4.75, 5.45], "from": [0, 0, 0], "to": [0, 4, 0], "ease": "inout" },
+        { "type": "move", "select": { "wing": "studio_house" }, "t": [6.9, 7.6], "from": [0, 0, 0], "to": [0, 4, 0], "ease": "inout" }
+      ],
+      "camera": {
+        "type": "orbit",
+        "center": [0, 0, 0],
+        "keys": [{ "t": 0, "az": 120, "dist": 145, "height": 90, "target_y": 0 }],
+        "lens": 40
+      },
+      "anchors": {
+        "workshop": [22, 14.5, 18],
+        "technical_school": [-38, 14.5, 17],
+        "administration_bridge": [-16, 14.5, 1.5],
+        "festive_area": [11, 7.5, -12],
+        "studio_house": [8, 19.5, -31]
+      },
+      "light": "exterior",
+      "status": "预演已看（11-09）。抬起时刻已按定稿配音对齐（11-10）：每块在旁白念到它的名字前约 0.2 秒开始抬，名字的时刻量自 动画方案/脚本/subs.json（工坊 1.96、市立职业学校 2.67、连桥 4.21、礼堂 4.92、工作室宿舍约 7.1 秒；最后一个是按字数折算的，误差约 0.2 秒）。标注锚点改在各块屋顶面上（11-10）：原来写的是抬起后的高度，程序又会让锚点跟着体块抬 4 米，结果标注点飘在屋顶上方 4 米；屋顶高度量自主模型各翼的包围盒（工坊、职业学校、连桥 14.5 米，礼堂一带 7.3 米，宿舍 19.5 米）"
+    },
+    {
+      "id": "S01d",
+      "seconds": 14.375,
+      "what": "正上方正交俯视（北在上），平面图形在 Remotion 里叠出各部分的空间类型。",
+      "assets": ["main", "site", "trees"],
+      "camera": {
+        "type": "ortho",
+        "keys": [{ "t": 0, "pos": [0, 200, 0], "target": [0, 0, 0], "up": [-1, 0, 0], "scale": 215 }]
+      },
+      "light": "exterior",
+      "status": "预演已看（11-09）"
+    },
+    {
+      "id": "S02b",
+      "seconds": 18.75,
+      "what": "从高处降到人眼高度，落在原书图 14 的机位附近（路中线、离连桥约 46 米，左边职业学校、右边工坊、连桥完整横在中间），再沿路推进，停在连桥前约 26 米，略仰看连桥横跨道路。",
+      "assets": ["main", "site", "trees"],
+      "camera": {
+        "type": "keys",
+        "keys": [
+          { "t": 0, "pos": [-16.5, 45, 84], "target": [-16, 2, 12], "lens": 35 },
+          { "t": 5.9167, "pos": [-16.5, 1.7, 52], "target": [-16, 6, 0], "lens": 35 },
+          { "t": 18.75, "pos": [-17, 1.7, 32], "target": [-16, 6.5, -6], "lens": 28 }
+        ]
+      },
+      "light": "exterior",
+      "status": "预演已看（11-09），预演一轮已改：原来的终点在连桥另一侧、只看到空路，且样条过冲钻到地下；改为停在桥前约 18 米、略仰看桥横跨道路。11-10 对原书图 14 核对后再改：图 14 是站在路中线、离桥较远、平视拍的，连桥完整横在两栋楼之间；原机位偏在人行道一侧、终点太近、桥顶出画。现在落地点在路中线、离桥约 46 米（接近图 14），终点离桥约 26 米。图 14 的拍摄距离和镜头焦距没有记录，只按画面里楼和桥的比例估。道路在 X -19…-13，人行道 X -21…-19；连桥在 Z -2.3…5.6"
+    },
+    {
+      "id": "S02c",
+      "seconds": 13.75,
+      "what": "同一机位从全楼叠化到连桥竖向剖切段：上层是房间，下面是路。两张底片在 Remotion 里叠化。",
+      "plates": [
+        { "name": "A_full", "assets": ["main", "site", "trees"], "range": [0, 5.5], "hide": [{ "name_contains": ["technical_school__"] }] },
+        { "name": "B_section", "assets": ["bridge_section", "site"], "range": [3.6667, 13.75] }
+      ],
+      "camera": {
+        "type": "ortho",
+        "keys": [
+          { "t": 0, "pos": [-29, 16.5, 20], "target": [-14.9, 9.7, 1.6], "scale": 21 },
+          { "t": 13.75, "pos": [-29, 16.5, 20], "target": [-14.9, 9.7, 1.6], "scale": 17 }
+        ]
+      },
+      "light": "interior",
+      "status": "预演已看（11-09）；机位取自 Codex 第三轮 05_bridge_section（绘图坐标 [19,16.5,57] → [33.1,9.7,38.6]）；11-25 正式渲染发现 A_full 的机位在职业学校顶层里面，近裁切面把墙和屋顶切开，左下角露出黑色的墙体内部；所以 A_full 这层把职业学校整栋藏掉，机位和连桥不变。旧帧在 renders_旧帧/S02c_A_full_黑角/"
+    },
+    {
+      "id": "S02e",
+      "seconds": 10.625,
+      "what": "连桥一带正交俯视（北在上），地面通行和上层联系用两种平面图形对比。",
+      "assets": ["main", "site", "trees"],
+      "camera": {
+        "type": "ortho",
+        "keys": [{ "t": 0, "pos": [-12, 200, 4], "target": [-12, 0, 4], "up": [-1, 0, 0], "scale": 80 }]
+      },
+      "light": "exterior",
+      "status": "预演已看（11-09）"
+    },
+    {
+      "id": "S03b",
+      "seconds": 15,
+      "what": "工坊西北角低机位，玻璃转角，慢推。",
+      "assets": ["main", "site", "trees"],
+      "camera": {
+        "type": "orbit",
+        "center": [-2.9, 0, 30.7],
+        "target_offset": [9, 0, -9],
+        "keys": [
+          { "t": 0, "az": 135, "dist": 70, "height": 1.7, "target_y": 1.7 },
+          { "t": 15, "az": 135, "dist": 58, "height": 1.7, "target_y": 1.7 }
+        ],
+        "lens": 45,
+        "shift_y": 0.17
+      },
+      "light": "exterior",
+      "status": "沿用 S03 样片机位；时长和样片不同，要重渲"
+    },
+    {
+      "id": "S03c",
+      "seconds": 11.25,
+      "what": "相机几乎不动。北面、西面外皮分别平移出去 7 米，柱和楼板留下。",
+      "assets": ["main", "site", "trees"],
+      "actions": [
+        { "type": "move", "select": { "wing": "workshop", "group": "skin", "skin_face": "north", "category": ["frames", "glass", "controls", "hardware"] }, "t": [0.9167, 3.2917], "from": [0, 0, 0], "to": [-7, 0, 0], "ease": "inout" },
+        { "type": "move", "select": { "wing": "workshop", "group": "skin", "skin_face": "west", "category": ["frames", "glass", "controls", "hardware"] }, "t": [1.875, 4.2083], "from": [0, 0, 0], "to": [0, 0, 7], "ease": "inout" }
+      ],
+      "camera": {
+        "type": "orbit",
+        "center": [-2.9, 0, 30.7],
+        "target_offset": [9, 0, -9],
+        "keys": [
+          { "t": 0, "az": 135, "dist": 58, "height": 1.7, "target_y": 1.7 },
+          { "t": 11.25, "az": 134, "dist": 57, "height": 1.7, "target_y": 1.7 }
+        ],
+        "lens": 45,
+        "shift_y": 0.17
+      },
+      "anchors": { "skin": { "point": [9.1, 9.0, 30.7], "follows": "skin_face:west" } },
+      "light": "exterior",
+      "status": "机位、动作同 S03 样片；重排时间后时长 11.25 秒（样片 12 秒），要重渲，不能直接用样片帧"
+    },
+    {
+      "id": "S03d",
+      "seconds": 12.5,
+      "what": "只剩骨架，镜头环绕约 22°；标注柱、楼板（向外悬挑）。",
+      "assets": ["main", "site", "trees"],
+      "actions": [
+        { "type": "move", "select": { "wing": "workshop", "group": "skin", "skin_face": "north", "category": ["frames", "glass", "controls", "hardware"] }, "t": [0, 0], "from": [-7, 0, 0], "to": [-7, 0, 0] },
+        { "type": "move", "select": { "wing": "workshop", "group": "skin", "skin_face": "west", "category": ["frames", "glass", "controls", "hardware"] }, "t": [0, 0], "from": [0, 0, 7], "to": [0, 0, 7] }
+      ],
+      "camera": {
+        "type": "orbit",
+        "center": [-2.9, 0, 30.7],
+        "target_offset": [9, 0, -9],
+        "keys": [
+          { "t": 0, "az": 134, "dist": 57, "height": 1.7, "target_y": 1.7 },
+          { "t": 12.5, "az": 112, "dist": 52, "height": 3.0, "target_y": 3.0 }
+        ],
+        "lens": 45,
+        "shift_y": 0.17
+      },
+      "anchors": { "column": { "object": "workshop__L0__columns__frame_002", "y": 7.9 }, "slab": [-2.9, 5.65, 25.7] },
+      "light": "exterior",
+      "status": "沿用样片机位；时长和样片不同，要重渲"
+    },
+    {
+      "id": "S03e",
+      "seconds": 6.875,
+      "what": "外皮回到原位（西面先、北面后），然后停住；装回后的连接位置在 Remotion 里用平面图形闪一下。",
+      "assets": ["main", "site", "trees"],
+      "actions": [
+        { "type": "move", "select": { "wing": "workshop", "group": "skin", "skin_face": "west", "category": ["frames", "glass", "controls", "hardware"] }, "t": [0.2917, 1.75], "from": [0, 0, 7], "to": [0, 0, 0], "ease": "inout" },
+        { "type": "move", "select": { "wing": "workshop", "group": "skin", "skin_face": "north", "category": ["frames", "glass", "controls", "hardware"] }, "t": [0.7083, 2.125], "from": [-7, 0, 0], "to": [0, 0, 0], "ease": "inout" }
+      ],
+      "camera": {
+        "type": "orbit",
+        "center": [-2.9, 0, 30.7],
+        "target_offset": [9, 0, -9],
+        "keys": [
+          { "t": 0, "az": 112, "dist": 52, "height": 3.0, "target_y": 3.0 },
+          { "t": 6.875, "az": 110, "dist": 51, "height": 3.0, "target_y": 3.0 }
+        ],
+        "lens": 45,
+        "shift_y": 0.17
+      },
+      "light": "exterior",
+      "status": "沿用样片机位；时长和样片不同，要重渲"
+    },
+    {
+      "id": "S03f",
+      "seconds": 13.75,
+      "what": "西北角重点区剖开：去掉北面外皮、室内和二层以上，保留西面一层的玻璃挂在楼板外。柱退在玻璃后面，楼板伸出去。慢推。",
+      "assets": ["workshop_corner"],
+      "hide": [
+        { "group": "interior" },
+        { "floor_gt": 1 },
+        { "group": "skin", "skin_face": "north" },
+        { "category": "roof" }
+      ],
+      "camera": {
+        "type": "keys",
+        "keys": [
+          { "t": 0, "pos": [-15, 18, 42], "target": [3.8, 8.5, 24], "lens": 41 },
+          { "t": 13.75, "pos": [-12.2, 16.6, 39.3], "target": [3.8, 8.5, 24], "lens": 41 }
+        ]
+      },
+      "light": "interior",
+      "status": "预演已看（11-09）；机位取自 Codex 室内近景版 08_workshop_structure（绘图坐标 [33,18,79] → [51.8,8.5,61.0]），剖开规则是我改的（Codex 原版把外皮全去掉了，看不到玻璃挂在外面）"
+    },
+    {
+      "id": "S03g",
+      "seconds": 13.75,
+      "what": "工坊室内，人眼高度沿玻璃墙横移；窗下散热器，窗上遮阳帘。",
+      "assets": ["workshop_corner"],
+      "camera": {
+        "type": "keys",
+        "keys": [
+          { "t": 0, "pos": [8.4, 7.45, 26.8], "target": [-0.5, 7.55, 29.4], "lens": 24 },
+          { "t": 13.75, "pos": [4.6, 7.45, 27.0], "target": [-4.3, 7.55, 29.6], "lens": 24 }
+        ]
+      },
+      "light": "interior",
+      "status": "预演已看（11-09）；机位取自 Codex 室内近景版 01_workshop（绘图坐标 [56.4,7.45,63.8] → [47.5,7.55,66.4]），横移 3.8 米"
+    },
+    {
+      "id": "S03i",
+      "seconds": 11.25,
+      "what": "低机位掠过工坊南端楼梯体块，竖排 BAUHAUS 字样入画（同原书图 22 角度）。",
+      "assets": ["main", "site", "trees"],
+      "camera": {
+        "type": "keys",
+        "shift_y": 0.23,
+        "keys": [
+          { "t": 0, "pos": [78, 1.2, 48], "target": [47.7, 1.2, 26], "lens": 32 },
+          { "t": 11.25, "pos": [74, 1.2, 22], "target": [47.7, 1.2, 29], "lens": 32 }
+        ]
+      },
+      "light": "exterior",
+      "status": "预演已看（11-09）；竖排字母在 X 47.7、Z 28.6—29.3、高 4.9—12.7 米。11-25 正式渲染后改：原来相机仰着看（目标高 9—9.5 米），竖线往上收、墙看着是斜的；改成相机放平（目标和相机同高 1.2 米），用镜头上移 shift_y 0.23 把画面框上去，竖线是直的，构图基本不变。旧帧在 renders_旧帧/S03i_仰拍/"
+    },
+    {
+      "id": "S04b",
+      "seconds": 23.125,
+      "what": "先是职业学校北面的条窗外观（慢推），叠化成横剖面：光从教室外窗进来，穿过柜子上方的双层高窗，进入走廊。光线箭头在 Remotion 里画。",
+      "plates": [
+        {
+          "name": "A_exterior",
+          "assets": ["main", "site", "trees"],
+          "range": [0, 5.3333],
+          "camera": {
+            "type": "keys",
+            "keys": [
+              { "t": 0, "pos": [-92, 7, 20], "target": [-48, 8, 20], "lens": 35 },
+              { "t": 5.3333, "pos": [-78, 7.5, 20.5], "target": [-48, 8, 20.5], "lens": 35 }
+            ]
+          },
+          "light": "exterior"
+        },
+        {
+          "name": "B_section",
+          "assets": ["borrowed_light_section"],
+          "range": [4.4167, 23.125],
+          "camera": {
+            "type": "ortho",
+            "keys": [{ "t": 4.4167, "pos": [-35, 10.1, -1], "target": [-42.5, 7.7, 21.2], "scale": 15 }]
+          },
+          "light": "interior"
+        }
+      ],
+      "status": "预演已看（11-09）；剖面机位取自 Codex 第三轮 01_corridor_section；A 的机位已看"
+    },
+    {
+      "id": "S04d",
+      "seconds": 6.25,
+      "what": "走廊里看柜顶的双层高窗，镜头缓慢上摇。",
+      "assets": ["borrowed_light"],
+      "camera": {
+        "type": "keys",
+        "keys": [
+          { "t": 0, "pos": [-38.85, 7.3, 17.25], "target": [-39.3, 7.4, 23.8], "lens": 22 },
+          { "t": 6.25, "pos": [-38.85, 7.3, 17.25], "target": [-39.3, 9.2, 23.8], "lens": 22 }
+        ]
+      },
+      "light": "interior",
+      "status": "预演已看（11-09）；机位取自 Codex 第三轮 02_corridor_inside"
+    },
+    {
+      "id": "S05b",
+      "seconds": 25.625,
+      "what": "从屋顶上方越过，屋顶升起移出画面，成为去顶轴测：礼堂、舞台、食堂排成一排。隔断是关着的（展开状态）。",
+      "assets": ["auditorium"],
+      "hide": [{ "floor_lt": 0 }, { "category": ["facade", "frames", "glass"], "x_gt": 16.8 }],
+      "actions": [
+        { "type": "fold", "keys": [[0, 0]] },
+        { "type": "move", "select": { "category": "roof" }, "t": [2.25, 5.5833], "from": [0, 0, 0], "to": [0, 40, 0], "ease": "in", "hide_after": true }
+      ],
+      "camera": {
+        "type": "ortho",
+        "keys": [
+          { "t": 0, "pos": [33, 24, 17], "target": [9, 2.3, -9], "scale": 44 },
+          { "t": 25.625, "pos": [33, 24, 17], "target": [9, 2.3, -9], "scale": 37 }
+        ]
+      },
+      "anchors": { "auditorium": [11, 2.5, -2], "stage": [9.5, 2.5, -10], "canteen": [9, 2.5, -19] },
+      "light": "interior",
+      "status": "预演已看（11-09）；机位取自 Codex 第三轮 04_festive_section；标注锚点是估计，要按模型核对"
+    },
+    {
+      "id": "S05c",
+      "seconds": 12.5,
+      "what": "相机不动。两道隔断像折叠门一样收拢，三个空间连成一片（24 个铰链按比例逐帧驱动）。",
+      "assets": ["auditorium"],
+      "hide": [{ "floor_lt": 0 }, { "category": "roof" }, { "category": ["facade", "frames", "glass"], "x_gt": 16.8 }],
+      "actions": [{ "type": "fold", "keys": [[0, 0], [2.0417, 0], [9.375, 1]] }],
+      "camera": {
+        "type": "ortho",
+        "keys": [{ "t": 0, "pos": [33, 24, 17], "target": [9, 2.3, -9], "scale": 37 }]
+      },
+      "light": "interior",
+      "status": "预演已看（11-09）"
+    },
+    {
+      "id": "S05e",
+      "seconds": 13.75,
+      "what": "人眼高度看钢管座椅和舞台，慢推。隔断已收拢。",
+      "assets": ["auditorium"],
+      "hide": [{ "floor_lt": 0 }],
+      "actions": [{ "type": "fold", "keys": [[0, 1]] }],
+      "camera": {
+        "type": "keys",
+        "keys": [
+          { "t": 0, "pos": [17, 3.2, 4.6], "target": [8.5, 3.0, -9], "lens": 22 },
+          { "t": 13.75, "pos": [15.9, 3.2, 2.8], "target": [8.5, 3.0, -9], "lens": 22 }
+        ]
+      },
+      "light": "interior",
+      "status": "预演已看（11-09）；机位取自 Codex 第三轮 03_auditorium，高度从 5.1 降到人眼 3.2（地面约 1.5）"
+    },
+    {
+      "id": "S06b",
+      "seconds": 17.5,
+      "what": "从食堂一端拉出，转到工作室宿舍东立面，沿一列阳台上升。",
+      "assets": ["main", "site", "trees"],
+      "camera": {
+        "type": "keys",
+        "keys": [
+          { "t": 0, "pos": [34, 9, -52], "target": [12, 5, -26], "lens": 35 },
+          { "t": 4.875, "pos": [9, 3, -72], "target": [9, 7, -38], "lens": 40 },
+          { "t": 17.5, "pos": [9, 18, -70], "target": [9, 15, -38], "lens": 40 }
+        ]
+      },
+      "light": "exterior",
+      "status": "预演已看（11-09）；东立面在 Z = -38.4，阳台 X -1.9…18.3"
+    },
+    {
+      "id": "S06d",
+      "seconds": 11.25,
+      "what": "去顶轴测：一间宿舍的床龛和柜墙；相邻房间的两扇柜门依次打开。",
+      "assets": ["studio_room"],
+      "hide": [{ "name_contains": ["hero_room_ceiling", "hero_room_north_wall", "hero_corridor_opposite"] }],
+      "actions": [
+        { "type": "joint", "joint": "hero_cupboard_0", "keys": [[0, 0], [5.625, 0], [7.0417, -90]] },
+        { "type": "joint", "joint": "hero_cupboard_1", "keys": [[0, 0], [7.5, 0], [8.9167, 90]] }
+      ],
+      "camera": {
+        "type": "keys",
+        "keys": [
+          { "t": 0, "pos": [-4.3, 14.5, -43], "target": [4.8, 6.15, -34.3], "lens": 40 },
+          { "t": 11.25, "pos": [-3.3, 13.6, -42], "target": [4.8, 6.15, -34.3], "lens": 40 }
+        ]
+      },
+      "light": "interior",
+      "status": "预演已看（11-09）；机位取自 Codex 室内近景版 07_room_cutaway；只载入这一间（Codex 同样做法）"
+    },
+    {
+      "id": "S06g",
+      "seconds": 14.375,
+      "what": "拉远：一间、一层七间、整栋楼；南端共用平台在 Remotion 里用平面图形提亮，最后带出食堂方向。",
+      "plates": [
+        { "name": "A_room", "assets": ["studio_room"], "range": [0, 3.0417], "hide": [{ "name_contains": ["hero_room_ceiling", "hero_room_north_wall", "hero_corridor_opposite"] }] },
+        { "name": "B_building", "assets": ["main", "site", "trees"], "range": [2.2917, 14.375], "hide": [{ "wing": "studio_house", "floor_gt": 1 }, { "wing": "studio_house", "category": "roof" }, { "name_contains": ["hero_room_ceiling", "hero_room_north_wall", "hero_corridor_opposite"] }], "unhide_at": 8.3333 }
+      ],
+      "camera": {
+        "type": "keys",
+        "keys": [
+          { "t": 0, "pos": [-3.3, 13.6, -42], "target": [4.8, 6.15, -34.3], "lens": 40 },
+          { "t": 6.0417, "pos": [-22, 38, -62], "target": [8, 6, -31], "lens": 40 },
+          { "t": 14.375, "pos": [-60, 70, -95], "target": [8, 5, -18], "lens": 40 }
+        ]
+      },
+      "light": "exterior",
+      "status": "预演已看（11-09），预演一轮已改：B 底片也隐藏那一间的顶板和北墙，与 A 叠化时对得上；第 11 秒起按楼层由低到高每 0.4 秒摞回一层（shot.py 的 unhide_at）"
+    },
+    {
+      "id": "S07c",
+      "seconds": 26.25,
+      "what": "高潮：同一机位，材质从工坊翼西北角一层层铺到白模上，顺序跟旁白走（外墙抹灰和勒脚 → 钢窗 → 玻璃 → 室内抹灰、水磨石和其余），最后过渡到下午的斜阳。场地和树保持白模。",
+      "assets": ["main", "site", "trees"],
+      "actions": [
+        {
+          "type": "material_reveal", "library": "materials_library", "assets": "main",
+          "from": [-4.6, 0, 32.0], "soft": 12, "glow": 0.35,
+          "layers": [
+            { "name": "外墙抹灰和勒脚", "slots": ["plaster_ext", "plinth"], "t": [6.6, 9.0] },
+            { "name": "钢窗", "slots": ["steel_frame"], "t": [8.45, 10.6] },
+            { "name": "玻璃", "slots": ["glass"], "t": [9.3, 11.6] },
+            { "name": "室内抹灰、水磨石和其余", "slots": ["plaster_int", "terrazzo_light", "terrazzo_dark", "*"], "t": [10.1, 13.0] }
+          ]
+        },
+        { "type": "light_blend", "from": "exterior", "to": "late_afternoon", "t": [12.6, 19.6] }
+      ],
+      "camera": {
+        "type": "orbit",
+        "center": [-2.9, 0, 30.7],
+        "target_offset": [9, 0, -9],
+        "keys": [
+          { "t": 0, "az": 128, "dist": 92, "height": 6, "target_y": 5 },
+          { "t": 26.25, "az": 124, "dist": 88, "height": 6, "target_y": 5 }
+        ],
+        "lens": 40
+      },
+      "light": "exterior",
+      "status": "机位已看（11-09）。material_reveal 和 light_blend 两个动作 11-10 写好；11-24 按 v3 配音重对：外墙抹灰和勒脚 6.8 秒、钢窗 8.7、玻璃 9.5、室内抹灰和水磨石 10.3、“下午的太阳”12.8 秒念到，各层提前约 0.2 秒开始，换光 12.6—19.6 秒，19.6 秒以后留给音乐；本机 Cycles 半尺寸、32 采样试渲了 10 张单帧（previs/S07c_试渲_20261110/），没渲过连续帧，动起来的节奏和全尺寸 64 采样的效果还没看过"
+    },
+    {
+      "id": "S08a",
+      "seconds": 13.75,
+      "what": "拉远到底板边缘，看出这是一座放在桌上的模型（底板加 1.2 米厚的侧边）。",
+      "assets": ["main", "site", "trees"],
+      "actions": [{ "type": "baseboard", "thickness": 1.2 }],
+      "camera": {
+        "type": "orbit",
+        "center": [0, 0, 0],
+        "keys": [
+          { "t": 0, "az": 120, "dist": 145, "height": 60, "target_y": 0 },
+          { "t": 13.75, "az": 112, "dist": 290, "height": 70, "target_y": -4 }
+        ],
+        "lens": 40
+      },
+      "light": "exterior",
+      "status": "预演已看（11-09）"
+    },
+    {
+      "id": "S08e",
+      "seconds": 12.5,
+      "what": "回到 S00a 的场景：方盒子楼重新升起，围住校舍，镜头慢慢拉远。",
+      "assets": ["main", "site", "trees", "city"],
+      "hide": [{ "name_contains": "site__L0__landscape__board" }],
+      "actions": [
+        { "type": "today_look", "ground_fade": [60, 110], "ground_fade_to": [170, 300], "ground_fade_t": [0.5, 6.25] },
+        { "type": "sink_city", "t": [0.5, 6.25], "depth": 40, "stagger": "由近到远", "reverse": true }
+      ],
+      "camera": {
+        "type": "orbit",
+        "center": [0, 0, 0],
+        "keys": [
+          { "t": 0, "az": 52, "dist": 150, "height": 30, "target_y": 3 },
+          { "t": 12.5, "az": 60, "dist": 240, "height": 60, "target_y": 0 }
+        ],
+        "lens": 45
+      },
+      "light": "sunset",
+      "status": "预演已看（11-09）；11-26 用户要求片尾和片头一样用今天的外观（today_look），光改成夕阳（sunset）；城市地面随方盒子楼升起从场地往外铺开"
+    },
+    {
+      "id": "S08f",
+      "seconds": 17.5,
+      "what": "接 S08e 结尾的高空远景：方盒子楼由远到近沉下去，镜头一边下降一边绕，在西南落到人眼高度，经过南端竖排 BAUHAUS 字样，绕到东边，停在斜对工作室宿舍阳台立面的位置。最后一句念完（约 12.8 秒），Remotion 叠一行字“包豪斯校舍　1926—2026”，然后淡到纸色。白模，全程用外景光（和 S08e 相同）。",
+      "assets": ["main", "site", "trees", "city"],
+      "hide": [{ "name_contains": "site__L0__landscape__board" }],
+      "actions": [
+        { "type": "today_look", "ground_fade": [170, 300], "ground_fade_to": [110, 240], "ground_fade_t": [0.4, 5.0] },
+        { "type": "sink_city", "t": [0.4, 5.0], "depth": 40, "stagger": "由远到近" }
+      ],
+      "camera": {
+        "type": "orbit",
+        "center": [0, 0, 0],
+        "keys": [
+          { "t": 0, "az": 60, "dist": 240, "height": 60, "target_y": 0 },
+          { "t": 5.5, "az": 22, "dist": 100, "height": 1.7, "target_y": 7 },
+          { "t": 17.5, "az": -72, "dist": 94, "height": 1.7, "target_y": 9 }
+        ],
+        "lens": 35
+      },
+      "light": "sunset",
+      "status": "11-24 新写，机位是草稿；试了 8 张单帧：5.5 秒落到人眼高度时竖排 BAUHAUS 入画，结尾斜对宿舍东立面（原来停在正对东立面，太平，终点从 -100° 改到 -72°）。起点和 S08e 终点相同；绕的方向和 S08e 相反（S08e 的绕动很小，主要是拉远）。经过南面时可能被树挡，要看预演。11-25 正式渲染后用户决定去掉换光（原来 1—9 秒从外景光渐变到 late_afternoon，结尾背光时阴影偏蓝灰），全程外景光，整段重渲；旧帧在 renders_旧帧/S08f_傍晚光/。11-26 改成今天的外观加夕阳（同 S08e），城市地面随方盒子楼下沉往里收一些；整段重渲"
+    }
+  ]
+}

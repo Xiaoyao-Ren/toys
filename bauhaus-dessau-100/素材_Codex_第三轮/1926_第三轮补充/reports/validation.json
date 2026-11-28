@@ -1,0 +1,351 @@
+{
+  "status": "pass",
+  "errors": [],
+  "files": [
+    {
+      "file": "models/bauhaus_1926_round3.glb",
+      "mesh_nodes": 29666,
+      "unique_meshes": 964,
+      "triangles": 1470628,
+      "watertight_parts": true,
+      "consistent_winding": true,
+      "finite_unit_normals": true,
+      "exact_duplicate_nodes": 0,
+      "categories": {
+        "slabs": 119,
+        "stairs": 309,
+        "rails": 1118,
+        "walls": 270,
+        "roof": 11,
+        "columns": 95,
+        "beams": 57,
+        "frames": 12811,
+        "glass": 7505,
+        "radiators": 3309,
+        "facade": 760,
+        "doors": 9,
+        "balconies": 19,
+        "signage": 14,
+        "hardware": 164,
+        "controls": 4,
+        "furniture": 2846,
+        "finishes": 38,
+        "cabinetry": 163,
+        "fixtures": 19,
+        "lighting": 2,
+        "folding_walls": 24
+      },
+      "animations": 1,
+      "bytes": 20866752
+    },
+    {
+      "file": "models/hero/auditorium.glb",
+      "mesh_nodes": 3939,
+      "unique_meshes": 51,
+      "triangles": 626020,
+      "watertight_parts": true,
+      "consistent_winding": true,
+      "finite_unit_normals": true,
+      "exact_duplicate_nodes": 0,
+      "categories": {
+        "slabs": 4,
+        "beams": 9,
+        "roof": 3,
+        "facade": 142,
+        "frames": 616,
+        "glass": 308,
+        "finishes": 2,
+        "stairs": 3,
+        "walls": 6,
+        "hardware": 50,
+        "folding_walls": 24,
+        "furniture": 2772
+      },
+      "animations": 1,
+      "bytes": 2871224
+    },
+    {
+      "file": "models/hero/borrowed_light.glb",
+      "mesh_nodes": 453,
+      "unique_meshes": 29,
+      "triangles": 15068,
+      "watertight_parts": true,
+      "consistent_winding": true,
+      "finite_unit_normals": true,
+      "exact_duplicate_nodes": 0,
+      "categories": {
+        "slabs": 2,
+        "finishes": 1,
+        "beams": 3,
+        "facade": 4,
+        "frames": 158,
+        "glass": 65,
+        "walls": 6,
+        "doors": 2,
+        "cabinetry": 144,
+        "hardware": 48,
+        "furniture": 20
+      },
+      "animations": 0,
+      "bytes": 444012
+    },
+    {
+      "file": "models/hero/borrowed_light_section.glb",
+      "mesh_nodes": 258,
+      "unique_meshes": 63,
+      "triangles": 7816,
+      "watertight_parts": true,
+      "consistent_winding": true,
+      "finite_unit_normals": true,
+      "exact_duplicate_nodes": 0,
+      "categories": {
+        "slabs": 2,
+        "finishes": 1,
+        "beams": 2,
+        "facade": 3,
+        "frames": 97,
+        "glass": 41,
+        "walls": 6,
+        "doors": 2,
+        "cabinetry": 70,
+        "hardware": 24,
+        "furniture": 10
+      },
+      "animations": 0,
+      "bytes": 386360
+    },
+    {
+      "file": "models/hero/bridge_section_closed.glb",
+      "mesh_nodes": 366,
+      "unique_meshes": 61,
+      "triangles": 4728,
+      "watertight_parts": true,
+      "consistent_winding": true,
+      "finite_unit_normals": true,
+      "exact_duplicate_nodes": 0,
+      "categories": {
+        "slabs": 2,
+        "walls": 5,
+        "roof": 1,
+        "facade": 10,
+        "frames": 216,
+        "glass": 132
+      },
+      "animations": 0,
+      "bytes": 339284
+    },
+    {
+      "file": "models/hero/folding_partition_only.glb",
+      "mesh_nodes": 72,
+      "unique_meshes": 2,
+      "triangles": 5664,
+      "watertight_parts": true,
+      "consistent_winding": true,
+      "finite_unit_normals": true,
+      "exact_duplicate_nodes": 0,
+      "categories": {
+        "folding_walls": 24,
+        "hardware": 48
+      },
+      "animations": 1,
+      "bytes": 121640
+    },
+    {
+      "file": "models/hero/workshop_nw_corner_face.glb",
+      "mesh_nodes": 6624,
+      "unique_meshes": 59,
+      "triangles": 443816,
+      "watertight_parts": true,
+      "consistent_winding": true,
+      "finite_unit_normals": true,
+      "exact_duplicate_nodes": 0,
+      "categories": {
+        "slabs": 3,
+        "columns": 24,
+        "beams": 14,
+        "frames": 2302,
+        "glass": 901,
+        "hardware": 60,
+        "radiators": 3302,
+        "controls": 4,
+        "furniture": 12,
+        "roof": 2
+      },
+      "animations": 0,
+      "bytes": 5242116
+    },
+    {
+      "file": "models/site.glb",
+      "mesh_nodes": 14,
+      "unique_meshes": 12,
+      "triangles": 616,
+      "watertight_parts": true,
+      "consistent_winding": true,
+      "finite_unit_normals": true,
+      "exact_duplicate_nodes": 0,
+      "categories": {
+        "landscape": 14
+      },
+      "animations": 0,
+      "bytes": 61260
+    },
+    {
+      "file": "models/trees.glb",
+      "mesh_nodes": 16,
+      "unique_meshes": 16,
+      "triangles": 2944,
+      "watertight_parts": true,
+      "consistent_winding": true,
+      "finite_unit_normals": true,
+      "exact_duplicate_nodes": 0,
+      "categories": {
+        "trees": 16
+      },
+      "animations": 0,
+      "bytes": 267960
+    }
+  ],
+  "folding_samples": [
+    {
+      "degrees": 0.0,
+      "max_hinge_gap_m": 0,
+      "max_leaf_overlap_area_m2": 0
+    },
+    {
+      "degrees": 5.0,
+      "max_hinge_gap_m": 0,
+      "max_leaf_overlap_area_m2": 0
+    },
+    {
+      "degrees": 10.0,
+      "max_hinge_gap_m": 0,
+      "max_leaf_overlap_area_m2": 0
+    },
+    {
+      "degrees": 15.0,
+      "max_hinge_gap_m": 0,
+      "max_leaf_overlap_area_m2": 0
+    },
+    {
+      "degrees": 20.0,
+      "max_hinge_gap_m": 0,
+      "max_leaf_overlap_area_m2": 0
+    },
+    {
+      "degrees": 25.0,
+      "max_hinge_gap_m": 0,
+      "max_leaf_overlap_area_m2": 0
+    },
+    {
+      "degrees": 30.0,
+      "max_hinge_gap_m": 0,
+      "max_leaf_overlap_area_m2": 0
+    },
+    {
+      "degrees": 35.0,
+      "max_hinge_gap_m": 0,
+      "max_leaf_overlap_area_m2": 0
+    },
+    {
+      "degrees": 40.0,
+      "max_hinge_gap_m": 0,
+      "max_leaf_overlap_area_m2": 0
+    },
+    {
+      "degrees": 45.0,
+      "max_hinge_gap_m": 0,
+      "max_leaf_overlap_area_m2": 0
+    },
+    {
+      "degrees": 50.0,
+      "max_hinge_gap_m": 0,
+      "max_leaf_overlap_area_m2": 0
+    },
+    {
+      "degrees": 55.0,
+      "max_hinge_gap_m": 0,
+      "max_leaf_overlap_area_m2": 0
+    },
+    {
+      "degrees": 60.0,
+      "max_hinge_gap_m": 0,
+      "max_leaf_overlap_area_m2": 0
+    },
+    {
+      "degrees": 65.0,
+      "max_hinge_gap_m": 0,
+      "max_leaf_overlap_area_m2": 0
+    },
+    {
+      "degrees": 70.0,
+      "max_hinge_gap_m": 0,
+      "max_leaf_overlap_area_m2": 0
+    },
+    {
+      "degrees": 75.0,
+      "max_hinge_gap_m": 0,
+      "max_leaf_overlap_area_m2": 0
+    },
+    {
+      "degrees": 80.0,
+      "max_hinge_gap_m": 0,
+      "max_leaf_overlap_area_m2": 0
+    }
+  ],
+  "face_patch": {
+    "binary_geometry_identical": true,
+    "face_counts": {
+      "west": 1705,
+      "north": 3080
+    }
+  },
+  "site_overlay": {
+    "site.glb": {
+      "identical_to_round1": true,
+      "exact_duplicates_with_combined": 0,
+      "root_transform": {
+        "translation": null,
+        "rotation": null,
+        "scale": null,
+        "matrix": null
+      },
+      "world_bounds": [
+        [
+          -78.0,
+          -0.32,
+          -67.0
+        ],
+        [
+          78.0,
+          0.12999999523162842,
+          67.0
+        ]
+      ]
+    },
+    "trees.glb": {
+      "identical_to_round1": true,
+      "exact_duplicates_with_combined": 0,
+      "root_transform": {
+        "translation": null,
+        "rotation": null,
+        "scale": null,
+        "matrix": null
+      },
+      "world_bounds": [
+        [
+          -58.980000019073486,
+          0.0,
+          -51.839999973773956
+        ],
+        [
+          58.06400001049042,
+          4.066000085830688,
+          35.783999979496
+        ]
+      ]
+    }
+  },
+  "site_categories_in_combined": 0,
+  "scope": "Watertightness is per part, not whole building. Fold tests cover panel bodies/hinge continuity in 17 poses, not detailed historical hardware. Site roots inspected visually separately. No whole-building clash or historical accuracy certification.",
+  "round2_combined_unchanged": true
+}

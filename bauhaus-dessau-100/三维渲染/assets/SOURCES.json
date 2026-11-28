@@ -1,0 +1,52 @@
+{
+ "bauhaus_1926_round3.glb": {
+  "from": "素材_Codex_第三轮/1926_第三轮补充/models/bauhaus_1926_round3.glb",
+  "sha256": "524d3eb1e41d069f797af74dc1656c7e27a2761081ad17def74a1a81fd118570",
+  "bytes": 20866752
+ },
+ "site.glb": {
+  "from": "素材_Codex_第三轮/1926_第三轮补充/models/site.glb",
+  "sha256": "0a104b73dee47e3852fa6094800046105ca2c6e83d69b15a288e2c192bae939d",
+  "bytes": 61260
+ },
+ "trees.glb": {
+  "from": "素材_Codex_第三轮/1926_第三轮补充/models/trees.glb",
+  "sha256": "f78383e7477e894ee2627704d7bbd8ea647c16c06a0a43815ed1aa07777b0686",
+  "bytes": 267960
+ },
+ "auditorium.glb": {
+  "from": "素材_Codex_第三轮/1926_第三轮补充/models/hero/auditorium.glb",
+  "sha256": "edd86f2ce857d25f80a0a038d548890db5509358ff1cea5d3c09d82c5d81ae7f",
+  "bytes": 2871224
+ },
+ "borrowed_light.glb": {
+  "from": "素材_Codex_第三轮/1926_第三轮补充/models/hero/borrowed_light.glb",
+  "sha256": "36c9be3bafd3429fdd32590db429a5add5efe46e29bb9e7d000939ab9a45aa49",
+  "bytes": 444012
+ },
+ "borrowed_light_section.glb": {
+  "from": "素材_Codex_第三轮/1926_第三轮补充/models/hero/borrowed_light_section.glb",
+  "sha256": "04a54c1eeca340b9f524dca5d15c928986c288634110f99a215f99f5090d23f9",
+  "bytes": 386360
+ },
+ "bridge_section_closed.glb": {
+  "from": "素材_Codex_第三轮/1926_第三轮补充/models/hero/bridge_section_closed.glb",
+  "sha256": "a699222e28ab8af4d2f22dcbb626b76e52c69b72c6518639024941d3abcffa73",
+  "bytes": 339284
+ },
+ "workshop_nw_corner_face.glb": {
+  "from": "素材_Codex_第三轮/1926_第三轮补充/models/hero/workshop_nw_corner_face.glb",
+  "sha256": "144442a595ec6f32ac1a96758ecb11a73c9a16243a018b7f6c7f23268f91d871",
+  "bytes": 5242116
+ },
+ "studio_room.glb": {
+  "from": "素材_Codex_20261108/1926_室内近景版/models/hero/studio_room.glb",
+  "sha256": "55abfb89e0841aeb23281bfa8ff73727de8b8b08ff21b1f05f602d84458dc9ef",
+  "bytes": 1425548
+ },
+ "Bauhaus_1926_neutral_materials.blend": {
+  "from": "素材_Codex_第三轮/1926_第三轮补充/materials/Bauhaus_1926_neutral_materials.blend",
+  "sha256": "f6fddc4dee6617130dca87a0f87164d961fda93c3b9e007f0f371a4ce6b84b21",
+  "bytes": 148999
+ }
+}

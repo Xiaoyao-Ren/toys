@@ -1,0 +1,67 @@
+[
+  {
+    "file": "materials/Bauhaus_1926_neutral_materials.blend",
+    "meshes": 0,
+    "materials": 42,
+    "material_assets": 42,
+    "external_images": [],
+    "render_path": "/tmp/",
+    "fold_hinges": 0,
+    "all_colour_status_marked": true,
+    "all_type_evidence_marked": true
+  },
+  {
+    "file": "models/hero/03_auditorium.blend",
+    "meshes": 3940,
+    "materials": 43,
+    "material_assets": 42,
+    "external_images": [],
+    "render_path": "//../../previews/03_auditorium.png",
+    "fold_hinges": 24
+  },
+  {
+    "file": "models/hero/06_site_overlay.blend",
+    "meshes": 29697,
+    "materials": 43,
+    "material_assets": 42,
+    "external_images": [],
+    "render_path": "//../../previews/06_site_overlay.png",
+    "fold_hinges": 24
+  },
+  {
+    "file": "models/hero/04_festive_section.blend",
+    "meshes": 3940,
+    "materials": 43,
+    "material_assets": 42,
+    "external_images": [],
+    "render_path": "//../../previews/04_festive_section.png",
+    "fold_hinges": 24
+  },
+  {
+    "file": "models/hero/02_corridor_inside.blend",
+    "meshes": 454,
+    "materials": 43,
+    "material_assets": 42,
+    "external_images": [],
+    "render_path": "//../../previews/02_corridor_inside.png",
+    "fold_hinges": 0
+  },
+  {
+    "file": "models/hero/01_corridor_section.blend",
+    "meshes": 259,
+    "materials": 43,
+    "material_assets": 42,
+    "external_images": [],
+    "render_path": "//../../previews/01_corridor_section.png",
+    "fold_hinges": 0
+  },
+  {
+    "file": "models/hero/05_bridge_section.blend",
+    "meshes": 367,
+    "materials": 43,
+    "material_assets": 42,
+    "external_images": [],
+    "render_path": "//../../previews/05_bridge_section.png",
+    "fold_hinges": 0
+  }
+]

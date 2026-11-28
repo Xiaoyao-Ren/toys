@@ -1,0 +1,25 @@
+# 大文件和可以重新生成的东西不进仓库，见 README 的“没有放进来的”
+.DS_Store
+__pycache__/
+*.blend1
+
+# 渲染和预演帧
+三维渲染/renders/
+三维渲染/renders_旧帧/
+三维渲染/previs/
+三维渲染/previs_粗剪*/
+三维渲染/封面输出/
+
+# Remotion
+样片/remotion/node_modules/
+样片/remotion/out/
+样片/remotion/dist/
+样片/remotion/public/film/previs/
+样片/remotion/public/film/*.wav
+
+# 视频、音频成品
+*.mp4
+*.m4a
+动画方案/配乐/*.wav
+动画方案/配音/*/
+!动画方案/配音/参考声音/

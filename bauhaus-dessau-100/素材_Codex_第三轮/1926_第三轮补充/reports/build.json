@@ -1,0 +1,69 @@
+{
+  "outputs": [
+    {
+      "file": "models/bauhaus_1926_round3.glb",
+      "nodes": 29666,
+      "unique_meshes": 964,
+      "triangles": 1470628,
+      "bytes": 20826072
+    },
+    {
+      "file": "models/hero/borrowed_light.glb",
+      "nodes": 453,
+      "unique_meshes": 29,
+      "triangles": 15068,
+      "bytes": 444012
+    },
+    {
+      "file": "models/hero/borrowed_light_section.glb",
+      "nodes": 258,
+      "unique_meshes": 63,
+      "triangles": 7816,
+      "bytes": 386360
+    },
+    {
+      "file": "models/hero/auditorium.glb",
+      "nodes": 3939,
+      "unique_meshes": 51,
+      "triangles": 626020,
+      "bytes": 2830688
+    },
+    {
+      "file": "models/hero/folding_partition_only.glb",
+      "nodes": 72,
+      "unique_meshes": 2,
+      "triangles": 5664,
+      "bytes": 81340
+    },
+    {
+      "file": "models/hero/bridge_section_closed.glb",
+      "nodes": 366,
+      "unique_meshes": 61,
+      "triangles": 4728,
+      "bytes": 339284
+    }
+  ],
+  "face_counts_combined": {
+    "west": 1705,
+    "north": 3080
+  },
+  "corridor_replace_bounds_drawing": [
+    [
+      -0.18,
+      5.48,
+      54
+    ],
+    [
+      11.67,
+      10.0,
+      61.3
+    ]
+  ],
+  "corridor_nodes": 453,
+  "festive_new_nodes": 2858,
+  "bridge_nodes": 366,
+  "seats": 162,
+  "seat_layout": "9x18 schematic",
+  "folding": "two continuous 12-leaf chains, 80 degrees, 4 seconds, mechanism schematic",
+  "source_sha256": "224fd3adb43bf5a508ff9da9d95f580de54802f36a43b96b01e443ad411675f6"
+}

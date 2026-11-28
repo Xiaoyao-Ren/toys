@@ -1,0 +1,35 @@
+{
+  "status": "pass",
+  "independent_directory": "work/round3_portability",
+  "files": [
+    {
+      "file": "models/bauhaus_1926_round3.glb",
+      "identical": true
+    },
+    {
+      "file": "models/hero/borrowed_light.glb",
+      "identical": true
+    },
+    {
+      "file": "models/hero/borrowed_light_section.glb",
+      "identical": true
+    },
+    {
+      "file": "models/hero/workshop_nw_corner_face.glb",
+      "identical": true
+    },
+    {
+      "file": "models/hero/bridge_section_closed.glb",
+      "identical": true
+    },
+    {
+      "file": "models/hero/folding_partition_only.glb",
+      "identical": true
+    },
+    {
+      "file": "models/hero/auditorium.glb",
+      "identical": true
+    }
+  ],
+  "scope": "Separate Python rebuild using bundled input/source; GLB output hashes compared. Rendering was not rerun in this directory."
+}

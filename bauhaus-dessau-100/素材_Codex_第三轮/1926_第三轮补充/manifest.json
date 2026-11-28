@@ -1,0 +1,706 @@
+{
+  "version": "1926_round3",
+  "date": "2026-11-08",
+  "files": [
+    {
+      "path": "README_先读.md",
+      "bytes": 5112,
+      "sha256": "c36c3bb8f77609962c6d12de1eeeb894685b6f2a93e804312c480e3a3a3c7da2"
+    },
+    {
+      "path": "examples/control-round3.mjs",
+      "bytes": 1700,
+      "sha256": "80ea423d09296f75687a61576ac6a037f6fc3939410daf568e897cfd06c41d6c"
+    },
+    {
+      "path": "input/round2.glb",
+      "bytes": 17686584,
+      "sha256": "224fd3adb43bf5a508ff9da9d95f580de54802f36a43b96b01e443ad411675f6"
+    },
+    {
+      "path": "input/workshop_round2.glb",
+      "bytes": 5172044,
+      "sha256": "8c6ed8e328ba5f0d1d21ce6895f681212ee38ba343432e73f00d1769796fcf0a"
+    },
+    {
+      "path": "materials/1926材质证据表.md",
+      "bytes": 9095,
+      "sha256": "8d8887e7438e8794a6236c84a976da67b92ca1d3c48b8ed9d6e1173611b19b9b"
+    },
+    {
+      "path": "materials/Bauhaus_1926_neutral_materials.blend",
+      "bytes": 148999,
+      "sha256": "f6fddc4dee6617130dca87a0f87164d961fda93c3b9e007f0f371a4ce6b84b21"
+    },
+    {
+      "path": "materials/materials_1926.csv",
+      "bytes": 13460,
+      "sha256": "ee10f2c2f0ac32220f6d875b6e856bdc18309c9cd294f186d9e8de5829202c2d"
+    },
+    {
+      "path": "materials/materials_1926.json",
+      "bytes": 26280,
+      "sha256": "0b2cedee918f1fef989bf0e7680c4e5febdd8c27a8f7ae320fb76034af902d50"
+    },
+    {
+      "path": "models/bauhaus_1926_round3.glb",
+      "bytes": 20866752,
+      "sha256": "524d3eb1e41d069f797af74dc1656c7e27a2761081ad17def74a1a81fd118570"
+    },
+    {
+      "path": "models/hero/01_corridor_section.blend",
+      "bytes": 255456,
+      "sha256": "d5e0dbe23f6bf0928d2b898d0eae10aa5522192d901f5d8fbdba05fa13c35ea6"
+    },
+    {
+      "path": "models/hero/02_corridor_inside.blend",
+      "bytes": 293896,
+      "sha256": "5ac7eed4d3938b36bd475892bf3f38c4356ea8aa04b90d79529124e45f355041"
+    },
+    {
+      "path": "models/hero/03_auditorium.blend",
+      "bytes": 1154585,
+      "sha256": "52a2cdce5103484b6bf64becffd93f2aa17b4e1860bfd3ccf5c27a006c6eb29b"
+    },
+    {
+      "path": "models/hero/04_festive_section.blend",
+      "bytes": 1148094,
+      "sha256": "2d6f962d964b7b52695c69616e9515f4a7c4d1aab81c89e1c0057bf89a545396"
+    },
+    {
+      "path": "models/hero/05_bridge_section.blend",
+      "bytes": 257415,
+      "sha256": "671934abb7b47d8cca37e249f3f43da37d841208c30f3a8ef6e4f6432c5e11b6"
+    },
+    {
+      "path": "models/hero/06_site_overlay.blend",
+      "bytes": 7087386,
+      "sha256": "7d26353611e92e2a981b1cc40f504a4274d4d177b4db43ef4252ff217ac852c5"
+    },
+    {
+      "path": "models/hero/auditorium.glb",
+      "bytes": 2871224,
+      "sha256": "edd86f2ce857d25f80a0a038d548890db5509358ff1cea5d3c09d82c5d81ae7f"
+    },
+    {
+      "path": "models/hero/borrowed_light.glb",
+      "bytes": 444012,
+      "sha256": "36c9be3bafd3429fdd32590db429a5add5efe46e29bb9e7d000939ab9a45aa49"
+    },
+    {
+      "path": "models/hero/borrowed_light_section.glb",
+      "bytes": 386360,
+      "sha256": "04a54c1eeca340b9f524dca5d15c928986c288634110f99a215f99f5090d23f9"
+    },
+    {
+      "path": "models/hero/bridge_section_closed.glb",
+      "bytes": 339284,
+      "sha256": "a699222e28ab8af4d2f22dcbb626b76e52c69b72c6518639024941d3abcffa73"
+    },
+    {
+      "path": "models/hero/folding_partition_only.glb",
+      "bytes": 121640,
+      "sha256": "7124a4b817d04424f4792ff5bd34a010e8c14bdf5439ffb0df740e7495838ed7"
+    },
+    {
+      "path": "models/hero/workshop_nw_corner_face.glb",
+      "bytes": 5242116,
+      "sha256": "144442a595ec6f32ac1a96758ecb11a73c9a16243a018b7f6c7f23268f91d871"
+    },
+    {
+      "path": "models/site.glb",
+      "bytes": 61260,
+      "sha256": "0a104b73dee47e3852fa6094800046105ca2c6e83d69b15a288e2c192bae939d"
+    },
+    {
+      "path": "models/trees.glb",
+      "bytes": 267960,
+      "sha256": "f78383e7477e894ee2627704d7bbd8ea647c16c06a0a43815ed1aa07777b0686"
+    },
+    {
+      "path": "previews/01_corridor_section.png",
+      "bytes": 2230654,
+      "sha256": "0e6b83b5d4de8aadd8caad0b67c6ea51cec28b6975ce9b95889d47c92b4246f7"
+    },
+    {
+      "path": "previews/01_corridor_section_说明.jpg",
+      "bytes": 143113,
+      "sha256": "3d257820e8a6b2914d766f82ae119ec8d5f49268e055f2ded4947ad55bc9a98e"
+    },
+    {
+      "path": "previews/02_corridor_inside.png",
+      "bytes": 2617779,
+      "sha256": "b968b164337cf73c49bdb8b499db3456270bfc1d74609a628a09b238d645498d"
+    },
+    {
+      "path": "previews/02_corridor_inside_说明.jpg",
+      "bytes": 228193,
+      "sha256": "812e2a59c0bc55305ba9d06627c3d7e6dfe75e334afde9bc838adf5d3d265d82"
+    },
+    {
+      "path": "previews/03_auditorium.png",
+      "bytes": 2523244,
+      "sha256": "8b9fb91bc7fec9589a4e6bc87a810c3bf0ec981a7b41d464717b5e97328babae"
+    },
+    {
+      "path": "previews/03_auditorium_说明.jpg",
+      "bytes": 257529,
+      "sha256": "bde6fa586e560cddc55ba80029d2a6b6140703b69f4a1ec680e7905c0b273ad6"
+    },
+    {
+      "path": "previews/04_festive_section.png",
+      "bytes": 2518208,
+      "sha256": "387b1afd882671b5bf73ccdcf890d457122fd2151c004a9be68be445a7c06b97"
+    },
+    {
+      "path": "previews/04_festive_section_说明.jpg",
+      "bytes": 202881,
+      "sha256": "8848e59eeb0e330b27049d4470542ee47aa1f18e8ce32c2295886d60d2bf8bf7"
+    },
+    {
+      "path": "previews/05_bridge_section.png",
+      "bytes": 2340219,
+      "sha256": "a8e24ad4c26c0f0a6eada433c49c61ffea34cfbf9e072e1ce6996e414427f366"
+    },
+    {
+      "path": "previews/05_bridge_section_说明.jpg",
+      "bytes": 167637,
+      "sha256": "d439b8d579c64066eb93aa6851edc986bd6e0d83e41d291d10a10700d1c6a231"
+    },
+    {
+      "path": "previews/06_site_overlay.png",
+      "bytes": 2495700,
+      "sha256": "8acc2d57e5496ceeb17ca2748ab6710542313982dc4e47a038840f138c5d1265"
+    },
+    {
+      "path": "previews/06_site_overlay_说明.jpg",
+      "bytes": 217624,
+      "sha256": "8e5781fa380c32fc757a4c4df08c56f971467376cfe2cb417c0deebf2e5e0567"
+    },
+    {
+      "path": "previews/1926材质_对照.jpg",
+      "bytes": 295573,
+      "sha256": "89348c28bbf9c0e357734a16971a8ab41a8758ba2758269e89bbee16cd0c08cb"
+    },
+    {
+      "path": "previews/fold_frames/000.png",
+      "bytes": 491661,
+      "sha256": "fa2cd1234d7d85ea13b1b447f849f411c9f324e0c4a14a44b648984e2b07f41e"
+    },
+    {
+      "path": "previews/fold_frames/001.png",
+      "bytes": 491428,
+      "sha256": "ff27caa984ecc9ae3517a56cdd1da95e6620e5feebe81e0ccc6c3566682cfe3d"
+    },
+    {
+      "path": "previews/fold_frames/002.png",
+      "bytes": 491850,
+      "sha256": "aa8e5a29e4b2160f2050fcecaed0a013e130ee82014efa71933bf632d7b5e3df"
+    },
+    {
+      "path": "previews/fold_frames/003.png",
+      "bytes": 491305,
+      "sha256": "33fab9d70138b416598ad4b02af704e5eb483fb0646745c4d66cb5e216dd3b0f"
+    },
+    {
+      "path": "previews/fold_frames/004.png",
+      "bytes": 490561,
+      "sha256": "32f6d07af7aacdec2a9c060cbb925e0c4cd7c5e965dc3df095b2e464e16be294"
+    },
+    {
+      "path": "previews/fold_frames/005.png",
+      "bytes": 491176,
+      "sha256": "afb3eb373c083999a75e727b1e9dff354c0a5e3b47f6ed3e9992b2d4e3a9fcf8"
+    },
+    {
+      "path": "previews/fold_frames/006.png",
+      "bytes": 491137,
+      "sha256": "e6e55a19fd7d8556d46f054f9e03fd3afd45ce83b24de6eb422e0c994bb53e49"
+    },
+    {
+      "path": "previews/fold_frames/007.png",
+      "bytes": 491494,
+      "sha256": "5fbfe9f9afd528044b4efcb4a163aa0b72e1aafda8628f34fc27d2e11b83a70e"
+    },
+    {
+      "path": "previews/fold_frames/008.png",
+      "bytes": 492106,
+      "sha256": "752884a7985a26ec601fe6d19b71672e15d5023998c028f5c1fa97dcb7bd850d"
+    },
+    {
+      "path": "previews/fold_frames/009.png",
+      "bytes": 491876,
+      "sha256": "517a4b8475387b9aebe62a5fe231a0840e5a85d05dc06439e817ffa5d0afc4c0"
+    },
+    {
+      "path": "previews/fold_frames/010.png",
+      "bytes": 492182,
+      "sha256": "3f77c3064bb2d1dc6e02a5f3b1aa56528fed1b1718d6f836dcc4998335811e12"
+    },
+    {
+      "path": "previews/fold_frames/011.png",
+      "bytes": 492161,
+      "sha256": "ba58575be0eb162a2ee918bb7dea56e813298731c5918f0b6dc965d97d533cad"
+    },
+    {
+      "path": "previews/fold_frames/012.png",
+      "bytes": 492074,
+      "sha256": "4c8bbf904a0ccc8343a25ba6c32f5cbc177dde4f551f376b03843e12ee23b119"
+    },
+    {
+      "path": "previews/fold_frames/013.png",
+      "bytes": 491751,
+      "sha256": "e727dc282a363732afc0ffe6ffcc8976194c256baf32e44a8dc4d9b56523c899"
+    },
+    {
+      "path": "previews/fold_frames/014.png",
+      "bytes": 491681,
+      "sha256": "ed3090e256d9340c2bea50490a379df602930057ff84bdb41b9fe770ab0392d6"
+    },
+    {
+      "path": "previews/fold_frames/015.png",
+      "bytes": 492387,
+      "sha256": "3613d0a7974683bd50312ad4f91600c370a944ff68d7e26af9ce2945df599bec"
+    },
+    {
+      "path": "previews/fold_frames/016.png",
+      "bytes": 492505,
+      "sha256": "e09ba38da86ad191ea7914ac358818419a314cf3767a3bc1e48fb7f934d6a3c6"
+    },
+    {
+      "path": "previews/fold_frames/017.png",
+      "bytes": 490696,
+      "sha256": "ef47d60114044aad9ae35b6ce86fe5c5ddc634f2da98368c3aa0a4149d2b7fca"
+    },
+    {
+      "path": "previews/fold_frames/018.png",
+      "bytes": 490113,
+      "sha256": "91f4345ef77881292136c75dfbc7d9daec96281a76be50be4ec97c710adc4a21"
+    },
+    {
+      "path": "previews/fold_frames/019.png",
+      "bytes": 490591,
+      "sha256": "dd43be65641a7db0ef5859a3e32f7aca036a8b9ec9a890a45b7f555779feb6b4"
+    },
+    {
+      "path": "previews/fold_frames/020.png",
+      "bytes": 491106,
+      "sha256": "a5eed30696a9afee5747e70891854687c7d33aae0aaec5a39c12f336c7c6f118"
+    },
+    {
+      "path": "previews/fold_frames/021.png",
+      "bytes": 490064,
+      "sha256": "cf44489cfa415ad7adbbb3412d0b384219e5f4e18b58438f9ab88a835fd98485"
+    },
+    {
+      "path": "previews/fold_frames/022.png",
+      "bytes": 488558,
+      "sha256": "700498bdab1d007340ca607546e2c66a4556b4d2de7b49e9f134d9607decfe15"
+    },
+    {
+      "path": "previews/fold_frames/023.png",
+      "bytes": 488595,
+      "sha256": "f7cd4a3af20f3e416e66ce025a19fe821f39718ff7bd3cee08b598ccb5be6f2a"
+    },
+    {
+      "path": "previews/fold_frames/024.png",
+      "bytes": 487785,
+      "sha256": "984aae7862a6166bf9100e8532d160c997279041cf759122373258e053a2a3b0"
+    },
+    {
+      "path": "previews/fold_frames/025.png",
+      "bytes": 487239,
+      "sha256": "54564756c74c49b997f4fd2f2455caa0575757bec346cbd46bef097f89374a91"
+    },
+    {
+      "path": "previews/fold_frames/026.png",
+      "bytes": 485615,
+      "sha256": "bdbc820550776ad7e00b6ec80b15193de21e8a1a6c7f679559d98653c3d3b991"
+    },
+    {
+      "path": "previews/fold_frames/027.png",
+      "bytes": 483160,
+      "sha256": "a2e68e235f7f1f247f345c70b67c7c01e93ec9c4b9f037fd39ca56ef2772a4fb"
+    },
+    {
+      "path": "previews/fold_frames/028.png",
+      "bytes": 481207,
+      "sha256": "667f6b7a91297e319bfe752cf9ebbf65a3e263a942b4298876bedfb5d136d392"
+    },
+    {
+      "path": "previews/fold_frames/029.png",
+      "bytes": 479991,
+      "sha256": "350541bba049bd917d8d02a3fe9119fb34630cfded21df6c9f7c7473a90f103c"
+    },
+    {
+      "path": "previews/fold_frames/030.png",
+      "bytes": 479018,
+      "sha256": "a2330d8563cd4a5b27937e97b8d36e0a9e982041a85fd4995f4363e945544295"
+    },
+    {
+      "path": "previews/fold_frames/031.png",
+      "bytes": 478605,
+      "sha256": "d819feea7dfe08f4cb7d16f822cfb547da126b1b161f826016d3cb9c6d42bcb4"
+    },
+    {
+      "path": "previews/fold_frames/032.png",
+      "bytes": 477025,
+      "sha256": "71e4b645d14be0bc6d8270b934c4b6295fee30e2932875eced0a36be9ca37739"
+    },
+    {
+      "path": "previews/fold_frames/033.png",
+      "bytes": 475123,
+      "sha256": "5257b07ec9a87489c326e3bae66ffdd8ea68e97f79567bb5f1d8631914a3a158"
+    },
+    {
+      "path": "previews/fold_frames/034.png",
+      "bytes": 473990,
+      "sha256": "6539cf553db971c1f3226f949169e8bf389c0726bb76bcb25ca08b0b9c398087"
+    },
+    {
+      "path": "previews/fold_frames/035.png",
+      "bytes": 473761,
+      "sha256": "1978f2755c50c00f100b7205beb61dee219ddfe9159a05ef5ae690b261790ec2"
+    },
+    {
+      "path": "previews/fold_frames/036.png",
+      "bytes": 470674,
+      "sha256": "5cc6403cf1941646ed8bbeeb0decf70692d6c9c4c87f5f0eb7f6a98c1afabbfd"
+    },
+    {
+      "path": "previews/fold_frames/037.png",
+      "bytes": 469474,
+      "sha256": "7aed5e3029ef01d56bcb7d8bb707400b7bf65c3f8b43c6e54b35ada54175434d"
+    },
+    {
+      "path": "previews/fold_frames/038.png",
+      "bytes": 467423,
+      "sha256": "1a1eeb45844f4c8da2da17e9b3973e39fd6b47c9c97bf52901c511ffcb9792cc"
+    },
+    {
+      "path": "previews/fold_frames/039.png",
+      "bytes": 467746,
+      "sha256": "93697a47d0209ef6dbba9a5d8cfcb441222155db7b8c2bab78191487e956a659"
+    },
+    {
+      "path": "previews/fold_frames/040.png",
+      "bytes": 465009,
+      "sha256": "1531158adad22f937a4d1357144e3eb9789242545d9a4a24cb504e5e059ac8bd"
+    },
+    {
+      "path": "previews/fold_frames/041.png",
+      "bytes": 464408,
+      "sha256": "56209355a1ff08c5bb24c13907ee88e7384ebb42594b4df029becde854959131"
+    },
+    {
+      "path": "previews/fold_frames/042.png",
+      "bytes": 463430,
+      "sha256": "939e469a5f1a5d23886f54d4467b98300c79db159c755363c555a32d1063d33a"
+    },
+    {
+      "path": "previews/fold_frames/043.png",
+      "bytes": 461983,
+      "sha256": "d25e7b90fee02e1149f4bc5625bc8ed1747412ebcf0d7e0b9a45e65fcbe1c937"
+    },
+    {
+      "path": "previews/fold_frames/044.png",
+      "bytes": 459313,
+      "sha256": "509fe3a1da4a936f2c6dd8deb9556abb22c4dd1934a4bdc41674249bf217ee25"
+    },
+    {
+      "path": "previews/fold_frames/045.png",
+      "bytes": 458528,
+      "sha256": "d2b47ae63446eb09921fbb5bf2adffcaee83fe73f074d68b3decf03b39439b43"
+    },
+    {
+      "path": "previews/fold_frames/046.png",
+      "bytes": 457825,
+      "sha256": "ed9468a6172cafe2026e898cd99d09f80728d3366406c1df46b15191cfe0527c"
+    },
+    {
+      "path": "previews/fold_frames/047.png",
+      "bytes": 457648,
+      "sha256": "940b82c55db2715526ac0b63a6a31383a9b590cf0dccea6d341f546a83c4b655"
+    },
+    {
+      "path": "previews/fold_frames/048.png",
+      "bytes": 457631,
+      "sha256": "f8293076712300e3bc6c590fa7bae9fcc230c0910066a592e24445ae2e16e7d6"
+    },
+    {
+      "path": "previews/material_swatches/concrete_struct.png",
+      "bytes": 142542,
+      "sha256": "4b37805f3c2100a93e96e932409a91c29f51c5ed6a7cd015fa3af1b54e0cda78"
+    },
+    {
+      "path": "previews/material_swatches/floor_stonewood.png",
+      "bytes": 152065,
+      "sha256": "45b1f1ab4cdc536dd36ef1427485d1a876f6b5eddb411940cd5c7dd5798803fb"
+    },
+    {
+      "path": "previews/material_swatches/floor_triolin.png",
+      "bytes": 144613,
+      "sha256": "c4534123121c76460ba59c860c891c9845ca2592eecc7e5612e90a1e97444a89"
+    },
+    {
+      "path": "previews/material_swatches/glass.png",
+      "bytes": 155637,
+      "sha256": "a892d8b59cdebf64c7472c4e55fe4740941ade168083c44f1a23fdd9445a3b03"
+    },
+    {
+      "path": "previews/material_swatches/nickel.png",
+      "bytes": 151689,
+      "sha256": "1106375d230c021a495993a566a7eca645f5f896a5547e2e345e4b3b85473e3d"
+    },
+    {
+      "path": "previews/material_swatches/plaster_int.png",
+      "bytes": 141385,
+      "sha256": "45944d2c95d9f2ec2b8b6918cbb82326b5574c11def70df80e861c22c6c78246"
+    },
+    {
+      "path": "previews/material_swatches/plinth.png",
+      "bytes": 142583,
+      "sha256": "d3998f492af395b108b30493c295b0803f52f1b362964345d9a63c3f60f6127b"
+    },
+    {
+      "path": "previews/material_swatches/steel_frame.png",
+      "bytes": 142420,
+      "sha256": "7038710f588010fc032963d594f12f1af584e682c5030697551a15a5fdd74b0e"
+    },
+    {
+      "path": "previews/material_swatches/terrazzo_dark.png",
+      "bytes": 181365,
+      "sha256": "06d22158f9004f52e22a16caf4b6e77299daccce2dcc9b439f53a2e208596916"
+    },
+    {
+      "path": "previews/material_swatches/terrazzo_light.png",
+      "bytes": 159310,
+      "sha256": "d2638e4dad59a4bbb4b05d79a392ec82cf8faa72c7d54e84945655239dbe107b"
+    },
+    {
+      "path": "previews/material_swatches/textile.png",
+      "bytes": 142047,
+      "sha256": "9afc0588b528bef14136c1c1fbf4c98fdb38f8320fcca826170c78a51c7e83bc"
+    },
+    {
+      "path": "previews/material_swatches/wood.png",
+      "bytes": 143169,
+      "sha256": "7a3e00e16160c463a6214e3ba4b717117c6e5d10344f1b913b10394bcb32e514"
+    },
+    {
+      "path": "previews/第三轮_总览.jpg",
+      "bytes": 325487,
+      "sha256": "89abae7366273724126b8d70d5545c8a32fdd490773d25e792ac792696d0c404"
+    },
+    {
+      "path": "previews/连续折叠_机构示意.gif",
+      "bytes": 7609455,
+      "sha256": "5f8d600213a56fd1ba636c123bf47740e2e331d9e9b11c321424865750d42569"
+    },
+    {
+      "path": "previews/连续折叠_机构示意.mp4",
+      "bytes": 268693,
+      "sha256": "3253b2539a416d7fcc298dc95f777e3aa4404a53058b879e5d38d3e6b8714bb9"
+    },
+    {
+      "path": "references/03_borrowed_light.png",
+      "bytes": 124425,
+      "sha256": "07a9f2b34366c2b069fa6a7aac165f585d6feff5508a6b339bc80e797a758fbd"
+    },
+    {
+      "path": "references/03_borrowed_light.svg",
+      "bytes": 3316,
+      "sha256": "8fb7114062227e293d321c522e8ba23a988a7990c5bb3d8516221d8175128075"
+    },
+    {
+      "path": "references/CMP_pdf035.jpg",
+      "bytes": 863858,
+      "sha256": "3a9db25b8931334e0cedbe5af03ee6aa54510440a9128743faad945420c02186"
+    },
+    {
+      "path": "references/CMP_pdf037.jpg",
+      "bytes": 820658,
+      "sha256": "fd2cb6ce080f81954bdbf5ddf59d64ab8ae28314bad036502f92fb85bfb8228f"
+    },
+    {
+      "path": "references/CMP_pdf039.jpg",
+      "bytes": 920553,
+      "sha256": "1acd69a73388f5326d9873f74b5440ab27c7e1a85c952f041e619ea3e757f0f7"
+    },
+    {
+      "path": "references/CMP_pdf041.jpg",
+      "bytes": 1137303,
+      "sha256": "c89314f49b397b16250681fc933d8375e0b3ecbcbc9f84226b08f6d41f57412f"
+    },
+    {
+      "path": "references/CMP_pdf045.jpg",
+      "bytes": 826362,
+      "sha256": "80c9abac542de9b55de7debdfe71a47e13920c6963543ddb4e1e2151f80ad79c"
+    },
+    {
+      "path": "references/CMP_pdf061.jpg",
+      "bytes": 582472,
+      "sha256": "1664346762d0ccc962b9742a7d6ed2a12cab98cab8e1b6f64fe6d89a308e8e84"
+    },
+    {
+      "path": "references/CMP_pdf063.jpg",
+      "bytes": 386428,
+      "sha256": "dae56129ca04468029f0dd5cb7dbb32f297d86aebd008b286fd96ab1786702b9"
+    },
+    {
+      "path": "references/G1930_pdf023_book021_图6_上层平面.jpg",
+      "bytes": 534864,
+      "sha256": "7f531943e03b1fd733e802eaaed5d48f4ccaf15b96ef1e2037ed928186ab6f3b"
+    },
+    {
+      "path": "references/G1930_pdf064_book062_图53_教室走廊借光.jpg",
+      "bytes": 1299856,
+      "sha256": "a732edccd098a067905a8cb3df6907cd1056d3fe624fe3a9498dfe63752991ed"
+    },
+    {
+      "path": "references/G1930_pdf065_book063_图54_主楼梯.jpg",
+      "bytes": 1191842,
+      "sha256": "6769e91edd780fb4e0aa0e97c26f6d24180be7516b01c78b4379d10c480812c7"
+    },
+    {
+      "path": "references/G1930_pdf067_book065_图56_礼堂座椅与灯.jpg",
+      "bytes": 1586307,
+      "sha256": "4bc6d15976fe20a88910a6af31678e7a1f724f72bf8565ee3791c8bee3e47ce3"
+    },
+    {
+      "path": "references/G1930_pdf079_book077_图69_食堂室内.jpg",
+      "bytes": 1303382,
+      "sha256": "41f418ab9495cf1e694d0556808b085de05ec8d6a86f82428bbae3fd459e4eee"
+    },
+    {
+      "path": "references/G1930_pdf081_book079_图71_宿舍床龛与柜体.jpg",
+      "bytes": 1223153,
+      "sha256": "00391ffb1ff7d016e8dfda4e4bd522cc9c018e42e92645dbb7025d5bdb335443"
+    },
+    {
+      "path": "references/sources.json",
+      "bytes": 12526,
+      "sha256": "b40959f34f7d8850cc47d7f13dbb9203c6509458f8e3a0dd875542a9b8b3413d"
+    },
+    {
+      "path": "reports/blender_check.json",
+      "bytes": 1709,
+      "sha256": "8460e90c190d9a436a9b0c2bf39fed62acea984d712876146bc4cffe65ca2f6f"
+    },
+    {
+      "path": "reports/build.json",
+      "bytes": 1493,
+      "sha256": "9812b0a2c23871aa6c12c682d467da012b66b2c5fe7e1fdbed05ae2ef39aa225"
+    },
+    {
+      "path": "reports/face_index.json",
+      "bytes": 483478,
+      "sha256": "298bb6b4485f819b6dbc89947345dd58baeafae70c4416e08071be7a6a341e56"
+    },
+    {
+      "path": "reports/gltf_validation.json",
+      "bytes": 39351,
+      "sha256": "ba81f18671ae19f8025513e3546f6cd4aec8d74d3a5f43c6e672406cc6792efb"
+    },
+    {
+      "path": "reports/parts.json",
+      "bytes": 3760920,
+      "sha256": "755ef18cbe6ae67e73ed4001bbda1c2bea9b706a57ae24bc162bca2ecab7a2b8"
+    },
+    {
+      "path": "reports/portability.json",
+      "bytes": 853,
+      "sha256": "228e08dc4412ec87c0296e220a56927d3305694e8e04a44a06d653b38ccacde4"
+    },
+    {
+      "path": "reports/validation.json",
+      "bytes": 8034,
+      "sha256": "35aab10d5ff3ac7fec5dd2924b34abe6b52da24af01cb235984b7e9c931832dc"
+    },
+    {
+      "path": "reports/验收与限制.md",
+      "bytes": 3126,
+      "sha256": "7a410972837aa56f7c89602bf8286136b6aa053c3a7d48ac66263ccad4b1af73"
+    },
+    {
+      "path": "src/apply_material_library.py",
+      "bytes": 315,
+      "sha256": "9f34e9bfcd5a3a5927ccd951972fe0e34e3c799a55cf9c418d9a9accd9e0f173"
+    },
+    {
+      "path": "src/blender_materials.py",
+      "bytes": 2936,
+      "sha256": "f0c0e9baacf5ce4e8eb6b829deb99cb1b40a0f4cadc688ce7517a75b2a031c7f"
+    },
+    {
+      "path": "src/build_interiors.py",
+      "bytes": 26006,
+      "sha256": "36d27d57b9fd94d35ce711dfa0ef21a3ddaf197edf3b0e27c3b2918282bc91a0"
+    },
+    {
+      "path": "src/build_round3.py",
+      "bytes": 13299,
+      "sha256": "467c68643c2b0a46817fcc23cba468906b145c6d67d396b1bdcc8a200c4133a5"
+    },
+    {
+      "path": "src/check_blender.py",
+      "bytes": 1127,
+      "sha256": "6da98a222c4423626424af6358f638ceced644c032e02f3ed8b3c3e3c4461334"
+    },
+    {
+      "path": "src/encode_fold.py",
+      "bytes": 489,
+      "sha256": "4878358230fd98c23f199dbd91499a14619124b877ac0c5faa6771a01e533883"
+    },
+    {
+      "path": "src/geometry.py",
+      "bytes": 11218,
+      "sha256": "b8216908cbcd63e21c30329bae82b7cda8922a2244d2e8f3fc8351d6965eee68"
+    },
+    {
+      "path": "src/integrate.py",
+      "bytes": 4850,
+      "sha256": "40c06d266784c7b87e11c65ea35e20952e0d2eecbc0740014205794986222783"
+    },
+    {
+      "path": "src/material_catalog.py",
+      "bytes": 7942,
+      "sha256": "05a35bd63bb784f51fad0e7a40e8037f380d54cfa1a0cf4fc570163db5448b1b"
+    },
+    {
+      "path": "src/package_previews.py",
+      "bytes": 5413,
+      "sha256": "b8bb39bd21c53f32c0e1bbc5831b14befb83ea078aba6d7fc814fd1c6096a5f4"
+    },
+    {
+      "path": "src/render_extras.py",
+      "bytes": 3841,
+      "sha256": "4aac9b606e1cfdedfa9638b602f2e76e6a23669cd4fa95e6d5fed9d9e3e38079"
+    },
+    {
+      "path": "src/render_round3.py",
+      "bytes": 5239,
+      "sha256": "2acacb66a7af0b8d967c85cf2994601cb7bf51aa2320092ac49911bf433f9722"
+    },
+    {
+      "path": "src/requirements.txt",
+      "bytes": 110,
+      "sha256": "73865a22b3044fd38e93771ee5f4a95aa52a1e315508ab29a4fc12a7934149a3"
+    },
+    {
+      "path": "src/validate_round3.py",
+      "bytes": 7089,
+      "sha256": "30a91a3521ff1a01046a85f9b65ce04b5214f902ba5e7026527e84416a5bd824"
+    },
+    {
+      "path": "viewer/index.html",
+      "bytes": 2747,
+      "sha256": "2a9c08805a09340b4981a20d6f6e508b715bac5785566e09081ef83542dd6ad3"
+    },
+    {
+      "path": "交给Claude_第三轮.md",
+      "bytes": 1662,
+      "sha256": "e17b5f1f02d3fcaaa8c94b14d291f7d1ce7f77a5c9bf248d524e564122e3afa4"
+    }
+  ]
+}

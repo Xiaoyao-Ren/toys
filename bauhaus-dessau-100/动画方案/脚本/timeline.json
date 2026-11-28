@@ -1,0 +1,586 @@
+{
+ "about": "由 动画方案/脚本/retime.py 生成，不要手改。帧数都按 24 帧/秒；from 是全片帧号（从 0 开始），vo.at 是旁白在镜头内的起始帧，vo.in_s 是从音频文件第几秒开始取，vo.len_s 是取多长（秒）。",
+ "fps": 24,
+ "beat_frames": 15,
+ "total_frames": 13260,
+ "vo_folder": "动画方案/配音/v3_1.7B_全片",
+ "shots": [
+  {
+   "id": "S00a",
+   "chapter": "S00",
+   "mode": "3D",
+   "from": 0,
+   "frames": 285,
+   "vo": {
+    "file": "动画方案/配音/v3_1.7B_全片/S00a.wav",
+    "at": 29,
+    "in_s": 0.19,
+    "len_s": 8.45,
+    "len": 203,
+    "file_s": 8.64
+   }
+  },
+  {
+   "id": "S00b",
+   "chapter": "S00",
+   "mode": "3D+2D",
+   "from": 285,
+   "frames": 345,
+   "vo": {
+    "file": "动画方案/配音/v3_1.7B_全片/S00b.wav",
+    "at": 14,
+    "in_s": 0.19,
+    "len_s": 12.61,
+    "len": 303,
+    "file_s": 12.8
+   }
+  },
+  {
+   "id": "S00c",
+   "chapter": "S00",
+   "mode": "2D",
+   "from": 630,
+   "frames": 120
+  },
+  {
+   "id": "H0a",
+   "chapter": "H0",
+   "mode": "照片",
+   "from": 750,
+   "frames": 165,
+   "vo": {
+    "file": "动画方案/配音/v3_1.7B_全片/H0a.wav",
+    "at": 29,
+    "in_s": 0.01,
+    "len_s": 4.46,
+    "len": 108,
+    "file_s": 4.48
+   }
+  },
+  {
+   "id": "H0b",
+   "chapter": "H0",
+   "mode": "照片",
+   "from": 915,
+   "frames": 300,
+   "vo": {
+    "file": "动画方案/配音/v3_1.7B_全片/H0b.wav",
+    "at": 14,
+    "in_s": 0.09,
+    "len_s": 9.67,
+    "len": 233,
+    "file_s": 9.76
+   }
+  },
+  {
+   "id": "H0c",
+   "chapter": "H0",
+   "mode": "照片",
+   "from": 1215,
+   "frames": 495,
+   "vo": {
+    "file": "动画方案/配音/v3_1.7B_全片/H0c.wav",
+    "at": 14,
+    "in_s": 0.41,
+    "len_s": 18.7,
+    "len": 449,
+    "file_s": 19.12
+   }
+  },
+  {
+   "id": "H0d",
+   "chapter": "H0",
+   "mode": "照片",
+   "from": 1710,
+   "frames": 420,
+   "vo": {
+    "file": "动画方案/配音/v3_1.7B_全片/H0d.wav",
+    "at": 14,
+    "in_s": 0.39,
+    "len_s": 15.37,
+    "len": 369,
+    "file_s": 15.76
+   }
+  },
+  {
+   "id": "H0e",
+   "chapter": "H0",
+   "mode": "照片",
+   "from": 2130,
+   "frames": 285,
+   "vo": {
+    "file": "动画方案/配音/v3_1.7B_全片/H0e.wav",
+    "at": 14,
+    "in_s": 0.31,
+    "len_s": 10.01,
+    "len": 241,
+    "file_s": 10.32
+   }
+  },
+  {
+   "id": "H0f",
+   "chapter": "H0",
+   "mode": "照片",
+   "from": 2415,
+   "frames": 435,
+   "vo": {
+    "file": "动画方案/配音/v3_1.7B_全片/H0f.wav",
+    "at": 14,
+    "in_s": 0.65,
+    "len_s": 16.04,
+    "len": 385,
+    "file_s": 16.72
+   }
+  },
+  {
+   "id": "H0g",
+   "chapter": "H0",
+   "mode": "3D+2D",
+   "from": 2850,
+   "frames": 210,
+   "vo": {
+    "file": "动画方案/配音/v3_1.7B_全片/H0g.wav",
+    "at": 14,
+    "in_s": 0.35,
+    "len_s": 5.98,
+    "len": 144,
+    "file_s": 6.4
+   }
+  },
+  {
+   "id": "S01b",
+   "chapter": "S01",
+   "mode": "3D",
+   "from": 3060,
+   "frames": 465,
+   "vo": {
+    "file": "动画方案/配音/v3_1.7B_全片/S01b.wav",
+    "at": 29,
+    "in_s": 0.07,
+    "len_s": 15.45,
+    "len": 371,
+    "file_s": 15.52
+   }
+  },
+  {
+   "id": "S01c",
+   "chapter": "S01",
+   "mode": "3D",
+   "from": 3525,
+   "frames": 240,
+   "vo": {
+    "file": "动画方案/配音/v3_1.7B_全片/S01c.wav",
+    "at": 14,
+    "in_s": 0.05,
+    "len_s": 7.55,
+    "len": 182,
+    "file_s": 7.6
+   }
+  },
+  {
+   "id": "S01d",
+   "chapter": "S01",
+   "mode": "3D+2D",
+   "from": 3765,
+   "frames": 345,
+   "vo": {
+    "file": "动画方案/配音/v3_1.7B_全片/S01d.wav",
+    "at": 14,
+    "in_s": 0.25,
+    "len_s": 12.63,
+    "len": 304,
+    "file_s": 12.88
+   }
+  },
+  {
+   "id": "S02b",
+   "chapter": "S02",
+   "mode": "3D",
+   "from": 4110,
+   "frames": 450,
+   "vo": {
+    "file": "动画方案/配音/v3_1.7B_全片/S02b.wav",
+    "at": 29,
+    "in_s": 0.53,
+    "len_s": 14.43,
+    "len": 347,
+    "file_s": 14.96
+   }
+  },
+  {
+   "id": "S02c",
+   "chapter": "S02",
+   "mode": "3D",
+   "from": 4560,
+   "frames": 330,
+   "vo": {
+    "file": "动画方案/配音/v3_1.7B_全片/S02c.wav",
+    "at": 14,
+    "in_s": 0.57,
+    "len_s": 10.52,
+    "len": 253,
+    "file_s": 11.12
+   }
+  },
+  {
+   "id": "S02e",
+   "chapter": "S02",
+   "mode": "3D+2D",
+   "from": 4890,
+   "frames": 255,
+   "vo": {
+    "file": "动画方案/配音/v3_1.7B_全片/S02e.wav",
+    "at": 14,
+    "in_s": 0.11,
+    "len_s": 7.4,
+    "len": 178,
+    "file_s": 7.52
+   }
+  },
+  {
+   "id": "S03b",
+   "chapter": "S03",
+   "mode": "3D",
+   "from": 5145,
+   "frames": 360,
+   "vo": {
+    "file": "动画方案/配音/v3_1.7B_全片/S03b.wav",
+    "at": 29,
+    "in_s": 0.19,
+    "len_s": 11.65,
+    "len": 280,
+    "file_s": 11.84
+   }
+  },
+  {
+   "id": "S03c",
+   "chapter": "S03",
+   "mode": "3D",
+   "from": 5505,
+   "frames": 270,
+   "vo": {
+    "file": "动画方案/配音/v3_1.7B_全片/S03c.wav",
+    "at": 14,
+    "in_s": 0.25,
+    "len_s": 7.83,
+    "len": 188,
+    "file_s": 8.08
+   }
+  },
+  {
+   "id": "S03d",
+   "chapter": "S03",
+   "mode": "3D",
+   "from": 5775,
+   "frames": 300,
+   "vo": {
+    "file": "动画方案/配音/v3_1.7B_全片/S03d.wav",
+    "at": 14,
+    "in_s": 0.17,
+    "len_s": 8.95,
+    "len": 215,
+    "file_s": 9.12
+   }
+  },
+  {
+   "id": "S03e",
+   "chapter": "S03",
+   "mode": "3D",
+   "from": 6075,
+   "frames": 165,
+   "vo": {
+    "file": "动画方案/配音/v3_1.7B_全片/S03e.wav",
+    "at": 14,
+    "in_s": 0.09,
+    "len_s": 4.46,
+    "len": 108,
+    "file_s": 4.64
+   }
+  },
+  {
+   "id": "S03f",
+   "chapter": "S03",
+   "mode": "3D",
+   "from": 6240,
+   "frames": 330,
+   "vo": {
+    "file": "动画方案/配音/v3_1.7B_全片/S03f.wav",
+    "at": 14,
+    "in_s": 0.11,
+    "len_s": 11.01,
+    "len": 265,
+    "file_s": 11.12
+   }
+  },
+  {
+   "id": "S03g",
+   "chapter": "S03",
+   "mode": "3D",
+   "from": 6570,
+   "frames": 330,
+   "vo": {
+    "file": "动画方案/配音/v3_1.7B_全片/S03g.wav",
+    "at": 14,
+    "in_s": 0.25,
+    "len_s": 11.51,
+    "len": 277,
+    "file_s": 11.76
+   }
+  },
+  {
+   "id": "S03i",
+   "chapter": "S03",
+   "mode": "3D",
+   "from": 6900,
+   "frames": 270,
+   "vo": {
+    "file": "动画方案/配音/v3_1.7B_全片/S03i.wav",
+    "at": 14,
+    "in_s": 0.19,
+    "len_s": 8.06,
+    "len": 194,
+    "file_s": 8.32
+   }
+  },
+  {
+   "id": "S04b",
+   "chapter": "S04",
+   "mode": "3D+2D",
+   "from": 7170,
+   "frames": 555,
+   "vo": {
+    "file": "动画方案/配音/v3_1.7B_全片/S04b.wav",
+    "at": 29,
+    "in_s": 0.13,
+    "len_s": 19.07,
+    "len": 458,
+    "file_s": 19.2
+   }
+  },
+  {
+   "id": "S04d",
+   "chapter": "S04",
+   "mode": "3D",
+   "from": 7725,
+   "frames": 150,
+   "vo": {
+    "file": "动画方案/配音/v3_1.7B_全片/S04d.wav",
+    "at": 14,
+    "in_s": 0.77,
+    "len_s": 4.59,
+    "len": 111,
+    "file_s": 5.36
+   }
+  },
+  {
+   "id": "S05b",
+   "chapter": "S05",
+   "mode": "3D",
+   "from": 7875,
+   "frames": 615,
+   "vo": {
+    "file": "动画方案/配音/v3_1.7B_全片/S05b.wav",
+    "at": 29,
+    "in_s": 0.27,
+    "len_s": 22.37,
+    "len": 537,
+    "file_s": 22.64
+   }
+  },
+  {
+   "id": "S05c",
+   "chapter": "S05",
+   "mode": "3D",
+   "from": 8490,
+   "frames": 300,
+   "vo": {
+    "file": "动画方案/配音/v3_1.7B_全片/S05c.wav",
+    "at": 14,
+    "in_s": 0.23,
+    "len_s": 8.98,
+    "len": 216,
+    "file_s": 9.28
+   }
+  },
+  {
+   "id": "S05e",
+   "chapter": "S05",
+   "mode": "3D",
+   "from": 8790,
+   "frames": 330,
+   "vo": {
+    "file": "动画方案/配音/v3_1.7B_全片/S05e.wav",
+    "at": 14,
+    "in_s": 0.09,
+    "len_s": 11.03,
+    "len": 265,
+    "file_s": 11.12
+   }
+  },
+  {
+   "id": "S06b",
+   "chapter": "S06",
+   "mode": "3D",
+   "from": 9120,
+   "frames": 420,
+   "vo": {
+    "file": "动画方案/配音/v3_1.7B_全片/S06b.wav",
+    "at": 29,
+    "in_s": 0.37,
+    "len_s": 13.63,
+    "len": 328,
+    "file_s": 14.0
+   }
+  },
+  {
+   "id": "S06d",
+   "chapter": "S06",
+   "mode": "3D",
+   "from": 9540,
+   "frames": 270,
+   "vo": {
+    "file": "动画方案/配音/v3_1.7B_全片/S06d.wav",
+    "at": 14,
+    "in_s": 0.35,
+    "len_s": 8.85,
+    "len": 213,
+    "file_s": 9.2
+   }
+  },
+  {
+   "id": "S06g",
+   "chapter": "S06",
+   "mode": "3D",
+   "from": 9810,
+   "frames": 345,
+   "vo": {
+    "file": "动画方案/配音/v3_1.7B_全片/S06g.wav",
+    "at": 14,
+    "in_s": 0.0,
+    "len_s": 10.71,
+    "len": 258,
+    "file_s": 10.72
+   }
+  },
+  {
+   "id": "S07c",
+   "chapter": "S07",
+   "mode": "3D",
+   "from": 10155,
+   "frames": 630,
+   "vo": {
+    "file": "动画方案/配音/v3_1.7B_全片/S07c.wav",
+    "at": 29,
+    "in_s": 0.29,
+    "len_s": 17.39,
+    "len": 418,
+    "file_s": 17.68
+   }
+  },
+  {
+   "id": "S07d",
+   "chapter": "S07",
+   "mode": "2D",
+   "from": 10785,
+   "frames": 345,
+   "vo": {
+    "file": "动画方案/配音/v3_1.7B_全片/S07d.wav",
+    "at": 14,
+    "in_s": 0.09,
+    "len_s": 11.8,
+    "len": 284,
+    "file_s": 11.92
+   }
+  },
+  {
+   "id": "S08a",
+   "chapter": "S08",
+   "mode": "3D",
+   "from": 11130,
+   "frames": 330,
+   "vo": {
+    "file": "动画方案/配音/v3_1.7B_全片/S08a.wav",
+    "at": 29,
+    "in_s": 0.07,
+    "len_s": 10.65,
+    "len": 256,
+    "file_s": 10.72
+   }
+  },
+  {
+   "id": "S08b",
+   "chapter": "S08",
+   "mode": "2D",
+   "from": 11460,
+   "frames": 315,
+   "vo": {
+    "file": "动画方案/配音/v3_1.7B_全片/S08b.wav",
+    "at": 14,
+    "in_s": 0.13,
+    "len_s": 9.87,
+    "len": 237,
+    "file_s": 10.0
+   }
+  },
+  {
+   "id": "S08c",
+   "chapter": "S08",
+   "mode": "2D",
+   "from": 11775,
+   "frames": 390,
+   "vo": {
+    "file": "动画方案/配音/v3_1.7B_全片/S08c.wav",
+    "at": 14,
+    "in_s": 0.15,
+    "len_s": 13.77,
+    "len": 331,
+    "file_s": 13.92
+   }
+  },
+  {
+   "id": "S08d",
+   "chapter": "S08",
+   "mode": "2D",
+   "from": 12165,
+   "frames": 375,
+   "vo": {
+    "file": "动画方案/配音/v3_1.7B_全片/S08d.wav",
+    "at": 14,
+    "in_s": 0.11,
+    "len_s": 12.28,
+    "len": 295,
+    "file_s": 12.4
+   }
+  },
+  {
+   "id": "S08e",
+   "chapter": "S08",
+   "mode": "3D",
+   "from": 12540,
+   "frames": 300,
+   "vo": {
+    "file": "动画方案/配音/v3_1.7B_全片/S08e.wav",
+    "at": 14,
+    "in_s": 0.17,
+    "len_s": 8.87,
+    "len": 213,
+    "file_s": 9.04
+   }
+  },
+  {
+   "id": "S08f",
+   "chapter": "S08",
+   "mode": "3D",
+   "from": 12840,
+   "frames": 420,
+   "vo": {
+    "file": "动画方案/配音/v3_1.7B_全片/S08f.wav",
+    "at": 14,
+    "in_s": 0.19,
+    "len_s": 12.05,
+    "len": 290,
+    "file_s": 12.24
+   }
+  }
+ ]
+}

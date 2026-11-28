@@ -1,0 +1,761 @@
+{
+  "policy": "全部为非核定色号；类别证据与颜色证据分开；真实材质并不等于白模预览色。",
+  "materials": [
+    {
+      "slot": "plaster_ext",
+      "type": "抹灰与涂层",
+      "type_confidence": "高：材料类别；具体房间涂层配方未核定",
+      "evidence": "CMP35/37/41",
+      "qualification": "表面有平滑与粗糙差别；不把今日修复涂层配方直接等同1926。",
+      "colour_status": "非核定色号",
+      "preview_rgba_linear": [
+        0.72,
+        0.72,
+        0.72,
+        1
+      ],
+      "roughness": 0.7,
+      "metallic": 0,
+      "shader_style": "plaster",
+      "texture_status": "程序化示意纹理；不是原材质扫描；粗糙度和金属度不是实测数据"
+    },
+    {
+      "slot": "plaster_int",
+      "type": "抹灰与涂层",
+      "type_confidence": "高：材料类别；具体房间涂层配方未核定",
+      "evidence": "CMP35/37/41",
+      "qualification": "表面有平滑与粗糙差别；不把今日修复涂层配方直接等同1926。",
+      "colour_status": "非核定色号",
+      "preview_rgba_linear": [
+        0.72,
+        0.72,
+        0.72,
+        1
+      ],
+      "roughness": 0.7,
+      "metallic": 0,
+      "shader_style": "plaster",
+      "texture_status": "程序化示意纹理；不是原材质扫描；粗糙度和金属度不是实测数据"
+    },
+    {
+      "slot": "ceiling",
+      "type": "抹灰与涂层",
+      "type_confidence": "高：材料类别；具体房间涂层配方未核定",
+      "evidence": "CMP35/37/41",
+      "qualification": "表面有平滑与粗糙差别；不把今日修复涂层配方直接等同1926。",
+      "colour_status": "非核定色号",
+      "preview_rgba_linear": [
+        0.72,
+        0.72,
+        0.72,
+        1
+      ],
+      "roughness": 0.7,
+      "metallic": 0,
+      "shader_style": "plaster",
+      "texture_status": "程序化示意纹理；不是原材质扫描；粗糙度和金属度不是实测数据"
+    },
+    {
+      "slot": "plinth",
+      "type": "含云母的灰色抹灰",
+      "type_confidence": "高：类别；颜色数值未核定",
+      "evidence": "CMP35/37",
+      "qualification": "灰色及云母有文献；粒径和灰度仅示意。",
+      "colour_status": "非核定色号",
+      "preview_rgba_linear": [
+        0.24,
+        0.24,
+        0.24,
+        1
+      ],
+      "roughness": 0.62,
+      "metallic": 0,
+      "shader_style": "plaster",
+      "texture_status": "程序化示意纹理；不是原材质扫描；粗糙度和金属度不是实测数据"
+    },
+    {
+      "slot": "concrete_struct",
+      "type": "钢筋混凝土基体",
+      "type_confidence": "高：结构；逐件表面状态待核",
+      "evidence": "CMP35",
+      "qualification": "该槽是结构基体，不意味着所有柱梁1926均裸露混凝土；原有饰面另查。",
+      "colour_status": "非核定色号",
+      "preview_rgba_linear": [
+        0.5,
+        0.5,
+        0.5,
+        1
+      ],
+      "roughness": 0.74,
+      "metallic": 0,
+      "shader_style": "plaster",
+      "texture_status": "程序化示意纹理；不是原材质扫描；粗糙度和金属度不是实测数据"
+    },
+    {
+      "slot": "steel_frame",
+      "type": "涂装钢窗构件",
+      "type_confidence": "高：钢材；具体涂层待核",
+      "evidence": "CMP37; G1930图50",
+      "qualification": "非铝合金；双企口钢型材有文字依据，模型型材细节仍推定。",
+      "colour_status": "非核定色号",
+      "preview_rgba_linear": [
+        0.17,
+        0.17,
+        0.17,
+        1
+      ],
+      "roughness": 0.36,
+      "metallic": 0,
+      "shader_style": "plain",
+      "texture_status": "程序化示意纹理；不是原材质扫描；粗糙度和金属度不是实测数据"
+    },
+    {
+      "slot": "glass",
+      "type": "平板玻璃／抛光玻璃；走廊高窗为双层玻璃",
+      "type_confidence": "高：类别",
+      "evidence": "CMP37; G1930图53",
+      "qualification": "玻璃本体无色；外幕墙与高窗构造不同。IOR和透射均为渲染参数。",
+      "colour_status": "非核定色号",
+      "preview_rgba_linear": [
+        0.96,
+        0.96,
+        0.96,
+        1
+      ],
+      "roughness": 0.055,
+      "metallic": 0,
+      "shader_style": "glass",
+      "texture_status": "程序化示意纹理；不是原材质扫描；粗糙度和金属度不是实测数据"
+    },
+    {
+      "slot": "terrazzo_light",
+      "type": "水磨石（浅／深）",
+      "type_confidence": "高：主楼梯黑白水磨石",
+      "evidence": "G1930图54; CMP61",
+      "qualification": "黑白类别有依据，骨料分布、抛光程度及数值色不作实测复原。",
+      "colour_status": "非核定色号",
+      "preview_rgba_linear": [
+        0.65,
+        0.65,
+        0.65,
+        1
+      ],
+      "roughness": 0.32,
+      "metallic": 0,
+      "shader_style": "terrazzo",
+      "texture_status": "程序化示意纹理；不是原材质扫描；粗糙度和金属度不是实测数据"
+    },
+    {
+      "slot": "terrazzo_dark",
+      "type": "水磨石（浅／深）",
+      "type_confidence": "高：主楼梯黑白水磨石",
+      "evidence": "G1930图54; CMP61",
+      "qualification": "黑白类别有依据，骨料分布、抛光程度及数值色不作实测复原。",
+      "colour_status": "非核定色号",
+      "preview_rgba_linear": [
+        0.07,
+        0.07,
+        0.07,
+        1
+      ],
+      "roughness": 0.32,
+      "metallic": 0,
+      "shader_style": "terrazzo",
+      "texture_status": "程序化示意纹理；不是原材质扫描；粗糙度和金属度不是实测数据"
+    },
+    {
+      "slot": "floor_stonewood",
+      "type": "石木地坪 Steinholzestrich／镁氧质含木屑地坪",
+      "type_confidence": "高：材料及教室、走廊等用途",
+      "evidence": "CMP61/63",
+      "qualification": "不是木地板，也不是混凝土水磨石；1926目标采用无红色颜料的中性表现。",
+      "colour_status": "非核定色号",
+      "preview_rgba_linear": [
+        0.38,
+        0.38,
+        0.38,
+        1
+      ],
+      "roughness": 0.39,
+      "metallic": 0,
+      "shader_style": "stonewood",
+      "texture_status": "程序化示意纹理；不是原材质扫描；粗糙度和金属度不是实测数据"
+    },
+    {
+      "slot": "floor_magnesium",
+      "type": "石木地坪 Steinholzestrich／镁氧质含木屑地坪",
+      "type_confidence": "高：材料及教室、走廊等用途",
+      "evidence": "CMP61/63",
+      "qualification": "不是木地板，也不是混凝土水磨石；1926目标采用无红色颜料的中性表现。",
+      "colour_status": "非核定色号",
+      "preview_rgba_linear": [
+        0.38,
+        0.38,
+        0.38,
+        1
+      ],
+      "roughness": 0.39,
+      "metallic": 0,
+      "shader_style": "stonewood",
+      "texture_status": "程序化示意纹理；不是原材质扫描；粗糙度和金属度不是实测数据"
+    },
+    {
+      "slot": "floor_triolin",
+      "type": "Triolin：硝化纤维素基覆于麻网的地面材料",
+      "type_confidence": "高：连桥办公室材料；逐间边界待核",
+      "evidence": "CMP61",
+      "qualification": "不同于亚麻油地毡。提供独立材质，未批量覆盖旧楼板槽。",
+      "colour_status": "非核定色号",
+      "preview_rgba_linear": [
+        0.3,
+        0.3,
+        0.3,
+        1
+      ],
+      "roughness": 0.31,
+      "metallic": 0,
+      "shader_style": "plain",
+      "texture_status": "程序化示意纹理；不是原材质扫描；粗糙度和金属度不是实测数据"
+    },
+    {
+      "slot": "floor_top",
+      "type": "未分区核定的地面占位槽",
+      "type_confidence": "低：需逐间选择具体材料",
+      "evidence": "CMP61/63",
+      "qualification": "旧模型通用槽。不可把此槽作为全楼统一地面材料证据。",
+      "colour_status": "非核定色号",
+      "preview_rgba_linear": [
+        0.43,
+        0.43,
+        0.43,
+        1
+      ],
+      "roughness": 0.45,
+      "metallic": 0,
+      "shader_style": "plain",
+      "texture_status": "程序化示意纹理；不是原材质扫描；粗糙度和金属度不是实测数据"
+    },
+    {
+      "slot": "roof",
+      "type": "屋面表面占位；沥青相关构造另见文献",
+      "type_confidence": "中：构造类型；可见面待核",
+      "evidence": "CMP37",
+      "qualification": "文献描述含沥青泥炭板保温，不等于确认所有外露表面。",
+      "colour_status": "非核定色号",
+      "preview_rgba_linear": [
+        0.34,
+        0.34,
+        0.34,
+        1
+      ],
+      "roughness": 0.75,
+      "metallic": 0,
+      "shader_style": "plain",
+      "texture_status": "程序化示意纹理；不是原材质扫描；粗糙度和金属度不是实测数据"
+    },
+    {
+      "slot": "door",
+      "type": "门板、柜体与折叠隔断面板／涂饰中性表面",
+      "type_confidence": "中：构件形式；基材、涂层待核",
+      "evidence": "G1930图53/56/71; CMP45",
+      "qualification": "不指定木种；折叠门的面板芯材、饰面及五金均未核定。",
+      "colour_status": "非核定色号",
+      "preview_rgba_linear": [
+        0.55,
+        0.55,
+        0.55,
+        1
+      ],
+      "roughness": 0.6,
+      "metallic": 0,
+      "shader_style": "plaster",
+      "texture_status": "程序化示意纹理；不是原材质扫描；粗糙度和金属度不是实测数据"
+    },
+    {
+      "slot": "cabinet",
+      "type": "门板、柜体与折叠隔断面板／涂饰中性表面",
+      "type_confidence": "中：构件形式；基材、涂层待核",
+      "evidence": "G1930图53/56/71; CMP45",
+      "qualification": "不指定木种；折叠门的面板芯材、饰面及五金均未核定。",
+      "colour_status": "非核定色号",
+      "preview_rgba_linear": [
+        0.55,
+        0.55,
+        0.55,
+        1
+      ],
+      "roughness": 0.6,
+      "metallic": 0,
+      "shader_style": "plaster",
+      "texture_status": "程序化示意纹理；不是原材质扫描；粗糙度和金属度不是实测数据"
+    },
+    {
+      "slot": "cabinet_back",
+      "type": "门板、柜体与折叠隔断面板／涂饰中性表面",
+      "type_confidence": "中：构件形式；基材、涂层待核",
+      "evidence": "G1930图53/56/71; CMP45",
+      "qualification": "不指定木种；折叠门的面板芯材、饰面及五金均未核定。",
+      "colour_status": "非核定色号",
+      "preview_rgba_linear": [
+        0.55,
+        0.55,
+        0.55,
+        1
+      ],
+      "roughness": 0.6,
+      "metallic": 0,
+      "shader_style": "plaster",
+      "texture_status": "程序化示意纹理；不是原材质扫描；粗糙度和金属度不是实测数据"
+    },
+    {
+      "slot": "fold_panel",
+      "type": "门板、柜体与折叠隔断面板／涂饰中性表面",
+      "type_confidence": "中：构件形式；基材、涂层待核",
+      "evidence": "G1930图53/56/71; CMP45",
+      "qualification": "不指定木种；折叠门的面板芯材、饰面及五金均未核定。",
+      "colour_status": "非核定色号",
+      "preview_rgba_linear": [
+        0.55,
+        0.55,
+        0.55,
+        1
+      ],
+      "roughness": 0.6,
+      "metallic": 0,
+      "shader_style": "plaster",
+      "texture_status": "程序化示意纹理；不是原材质扫描；粗糙度和金属度不是实测数据"
+    },
+    {
+      "slot": "wood",
+      "type": "家具木材／木质板件",
+      "type_confidence": "中：木质家具；树种及涂装未知",
+      "evidence": "CMP45; G1930图69/71",
+      "qualification": "不指定橡木、榉木等树种；无夸张木纹，数值仅中性预览。",
+      "colour_status": "非核定色号",
+      "preview_rgba_linear": [
+        0.42,
+        0.42,
+        0.42,
+        1
+      ],
+      "roughness": 0.48,
+      "metallic": 0,
+      "shader_style": "wood",
+      "texture_status": "程序化示意纹理；不是原材质扫描；粗糙度和金属度不是实测数据"
+    },
+    {
+      "slot": "furniture_wood",
+      "type": "家具木材／木质板件",
+      "type_confidence": "中：木质家具；树种及涂装未知",
+      "evidence": "CMP45; G1930图69/71",
+      "qualification": "不指定橡木、榉木等树种；无夸张木纹，数值仅中性预览。",
+      "colour_status": "非核定色号",
+      "preview_rgba_linear": [
+        0.42,
+        0.42,
+        0.42,
+        1
+      ],
+      "roughness": 0.48,
+      "metallic": 0,
+      "shader_style": "wood",
+      "texture_status": "程序化示意纹理；不是原材质扫描；粗糙度和金属度不是实测数据"
+    },
+    {
+      "slot": "nickel",
+      "type": "镀镍钢管／金属表面",
+      "type_confidence": "高：礼堂座椅；其他五金为类推",
+      "evidence": "CMP45; G1930图56",
+      "qualification": "不要改称镀铬；此槽被其他小五金复用时，仅为示意。",
+      "colour_status": "非核定色号",
+      "preview_rgba_linear": [
+        0.64,
+        0.64,
+        0.64,
+        1
+      ],
+      "roughness": 0.24,
+      "metallic": 0.85,
+      "shader_style": "plain",
+      "texture_status": "程序化示意纹理；不是原材质扫描；粗糙度和金属度不是实测数据"
+    },
+    {
+      "slot": "furniture_tube",
+      "type": "钢管家具，表面处理逐件待核",
+      "type_confidence": "中",
+      "evidence": "CMP45",
+      "qualification": "礼堂指定镀镍使用nickel槽；本通用槽不自动继承该证据。",
+      "colour_status": "非核定色号",
+      "preview_rgba_linear": [
+        0.5,
+        0.5,
+        0.5,
+        1
+      ],
+      "roughness": 0.3,
+      "metallic": 0.65,
+      "shader_style": "plain",
+      "texture_status": "程序化示意纹理；不是原材质扫描；粗糙度和金属度不是实测数据"
+    },
+    {
+      "slot": "rail_tube",
+      "type": "涂装金属／管状构件",
+      "type_confidence": "中：构件类型；涂装未知",
+      "evidence": "G1930图53/54; CMP39",
+      "qualification": "散热器为Junkers管型示意，不以今日铸铁片式代替1926。",
+      "colour_status": "非核定色号",
+      "preview_rgba_linear": [
+        0.18,
+        0.18,
+        0.18,
+        1
+      ],
+      "roughness": 0.43,
+      "metallic": 0,
+      "shader_style": "plain",
+      "texture_status": "程序化示意纹理；不是原材质扫描；粗糙度和金属度不是实测数据"
+    },
+    {
+      "slot": "radiator",
+      "type": "涂装金属／管状构件",
+      "type_confidence": "中：构件类型；涂装未知",
+      "evidence": "G1930图53/54; CMP39",
+      "qualification": "散热器为Junkers管型示意，不以今日铸铁片式代替1926。",
+      "colour_status": "非核定色号",
+      "preview_rgba_linear": [
+        0.18,
+        0.18,
+        0.18,
+        1
+      ],
+      "roughness": 0.43,
+      "metallic": 0,
+      "shader_style": "plain",
+      "texture_status": "程序化示意纹理；不是原材质扫描；粗糙度和金属度不是实测数据"
+    },
+    {
+      "slot": "textile",
+      "type": "座椅棉织物／通用织物",
+      "type_confidence": "高：礼堂牢固杂色棉织物；其他用途待核",
+      "evidence": "CMP45",
+      "qualification": "渲染纹理只表现织物粗糙度；不复原具体经纬与配色。",
+      "colour_status": "非核定色号",
+      "preview_rgba_linear": [
+        0.55,
+        0.55,
+        0.55,
+        1
+      ],
+      "roughness": 0.9,
+      "metallic": 0,
+      "shader_style": "textile",
+      "texture_status": "程序化示意纹理；不是原材质扫描；粗糙度和金属度不是实测数据"
+    },
+    {
+      "slot": "linen",
+      "type": "织物占位槽",
+      "type_confidence": "低至中：寝具/帘布形式，纤维及织样待核",
+      "evidence": "G1930图71",
+      "qualification": "linen是继承槽名，并不能证明亚麻纤维；织样非原作复制。",
+      "colour_status": "非核定色号",
+      "preview_rgba_linear": [
+        0.63,
+        0.63,
+        0.63,
+        1
+      ],
+      "roughness": 0.9,
+      "metallic": 0,
+      "shader_style": "textile",
+      "texture_status": "程序化示意纹理；不是原材质扫描；粗糙度和金属度不是实测数据"
+    },
+    {
+      "slot": "weave_dark",
+      "type": "织物占位槽",
+      "type_confidence": "低至中：寝具/帘布形式，纤维及织样待核",
+      "evidence": "G1930图71",
+      "qualification": "linen是继承槽名，并不能证明亚麻纤维；织样非原作复制。",
+      "colour_status": "非核定色号",
+      "preview_rgba_linear": [
+        0.25,
+        0.25,
+        0.25,
+        1
+      ],
+      "roughness": 0.9,
+      "metallic": 0,
+      "shader_style": "textile",
+      "texture_status": "程序化示意纹理；不是原材质扫描；粗糙度和金属度不是实测数据"
+    },
+    {
+      "slot": "weave_light",
+      "type": "织物占位槽",
+      "type_confidence": "低至中：寝具/帘布形式，纤维及织样待核",
+      "evidence": "G1930图71",
+      "qualification": "linen是继承槽名，并不能证明亚麻纤维；织样非原作复制。",
+      "colour_status": "非核定色号",
+      "preview_rgba_linear": [
+        0.63,
+        0.63,
+        0.63,
+        1
+      ],
+      "roughness": 0.9,
+      "metallic": 0,
+      "shader_style": "textile",
+      "texture_status": "程序化示意纹理；不是原材质扫描；粗糙度和金属度不是实测数据"
+    },
+    {
+      "slot": "curtain",
+      "type": "织物占位槽",
+      "type_confidence": "低至中：寝具/帘布形式，纤维及织样待核",
+      "evidence": "G1930图71",
+      "qualification": "linen是继承槽名，并不能证明亚麻纤维；织样非原作复制。",
+      "colour_status": "非核定色号",
+      "preview_rgba_linear": [
+        0.63,
+        0.63,
+        0.63,
+        1
+      ],
+      "roughness": 0.9,
+      "metallic": 0,
+      "shader_style": "textile",
+      "texture_status": "程序化示意纹理；不是原材质扫描；粗糙度和金属度不是实测数据"
+    },
+    {
+      "slot": "porcelain",
+      "type": "器具表面占位（陶瓷／涂釉／弹性材料／扩散罩）",
+      "type_confidence": "低：具体材质未核",
+      "evidence": "第二轮照片比例示意",
+      "qualification": "继承技术槽名，不构成材质鉴定。灯罩仅示意透光扩散。",
+      "colour_status": "非核定色号",
+      "preview_rgba_linear": [
+        0.72,
+        0.72,
+        0.72,
+        1
+      ],
+      "roughness": 0.35,
+      "metallic": 0,
+      "shader_style": "plain",
+      "texture_status": "程序化示意纹理；不是原材质扫描；粗糙度和金属度不是实测数据"
+    },
+    {
+      "slot": "enamel",
+      "type": "器具表面占位（陶瓷／涂釉／弹性材料／扩散罩）",
+      "type_confidence": "低：具体材质未核",
+      "evidence": "第二轮照片比例示意",
+      "qualification": "继承技术槽名，不构成材质鉴定。灯罩仅示意透光扩散。",
+      "colour_status": "非核定色号",
+      "preview_rgba_linear": [
+        0.72,
+        0.72,
+        0.72,
+        1
+      ],
+      "roughness": 0.35,
+      "metallic": 0,
+      "shader_style": "plain",
+      "texture_status": "程序化示意纹理；不是原材质扫描；粗糙度和金属度不是实测数据"
+    },
+    {
+      "slot": "rubber",
+      "type": "器具表面占位（陶瓷／涂釉／弹性材料／扩散罩）",
+      "type_confidence": "低：具体材质未核",
+      "evidence": "第二轮照片比例示意",
+      "qualification": "继承技术槽名，不构成材质鉴定。灯罩仅示意透光扩散。",
+      "colour_status": "非核定色号",
+      "preview_rgba_linear": [
+        0.72,
+        0.72,
+        0.72,
+        1
+      ],
+      "roughness": 0.35,
+      "metallic": 0,
+      "shader_style": "plain",
+      "texture_status": "程序化示意纹理；不是原材质扫描；粗糙度和金属度不是实测数据"
+    },
+    {
+      "slot": "light_diffuser",
+      "type": "器具表面占位（陶瓷／涂釉／弹性材料／扩散罩）",
+      "type_confidence": "低：具体材质未核",
+      "evidence": "第二轮照片比例示意",
+      "qualification": "继承技术槽名，不构成材质鉴定。灯罩仅示意透光扩散。",
+      "colour_status": "非核定色号",
+      "preview_rgba_linear": [
+        0.72,
+        0.72,
+        0.72,
+        1
+      ],
+      "roughness": 0.35,
+      "metallic": 0,
+      "shader_style": "plain",
+      "texture_status": "程序化示意纹理；不是原材质扫描；粗糙度和金属度不是实测数据"
+    },
+    {
+      "slot": "letter",
+      "type": "招牌字面占位",
+      "type_confidence": "中：形式；饰面待核",
+      "evidence": "G1930外立面照片",
+      "qualification": "沿用白模；不由灰值推断1926颜色。",
+      "colour_status": "非核定色号",
+      "preview_rgba_linear": [
+        0.55,
+        0.55,
+        0.55,
+        1
+      ],
+      "roughness": 0.5,
+      "metallic": 0,
+      "shader_style": "plain",
+      "texture_status": "程序化示意纹理；不是原材质扫描；粗糙度和金属度不是实测数据"
+    },
+    {
+      "slot": "site_road",
+      "type": "场地／树／比例人物示意",
+      "type_confidence": "低：不是1926材质考据",
+      "evidence": "第一轮场地示意",
+      "qualification": "不属于室内1926核定材质；保留兼容槽名。",
+      "colour_status": "非核定色号",
+      "preview_rgba_linear": [
+        0.6,
+        0.6,
+        0.6,
+        1
+      ],
+      "roughness": 0.88,
+      "metallic": 0,
+      "shader_style": "plain",
+      "texture_status": "程序化示意纹理；不是原材质扫描；粗糙度和金属度不是实测数据"
+    },
+    {
+      "slot": "site_walk",
+      "type": "场地／树／比例人物示意",
+      "type_confidence": "低：不是1926材质考据",
+      "evidence": "第一轮场地示意",
+      "qualification": "不属于室内1926核定材质；保留兼容槽名。",
+      "colour_status": "非核定色号",
+      "preview_rgba_linear": [
+        0.6,
+        0.6,
+        0.6,
+        1
+      ],
+      "roughness": 0.88,
+      "metallic": 0,
+      "shader_style": "plain",
+      "texture_status": "程序化示意纹理；不是原材质扫描；粗糙度和金属度不是实测数据"
+    },
+    {
+      "slot": "site_grass",
+      "type": "场地／树／比例人物示意",
+      "type_confidence": "低：不是1926材质考据",
+      "evidence": "第一轮场地示意",
+      "qualification": "不属于室内1926核定材质；保留兼容槽名。",
+      "colour_status": "非核定色号",
+      "preview_rgba_linear": [
+        0.6,
+        0.6,
+        0.6,
+        1
+      ],
+      "roughness": 0.88,
+      "metallic": 0,
+      "shader_style": "plain",
+      "texture_status": "程序化示意纹理；不是原材质扫描；粗糙度和金属度不是实测数据"
+    },
+    {
+      "slot": "site_path",
+      "type": "场地／树／比例人物示意",
+      "type_confidence": "低：不是1926材质考据",
+      "evidence": "第一轮场地示意",
+      "qualification": "不属于室内1926核定材质；保留兼容槽名。",
+      "colour_status": "非核定色号",
+      "preview_rgba_linear": [
+        0.6,
+        0.6,
+        0.6,
+        1
+      ],
+      "roughness": 0.88,
+      "metallic": 0,
+      "shader_style": "plain",
+      "texture_status": "程序化示意纹理；不是原材质扫描；粗糙度和金属度不是实测数据"
+    },
+    {
+      "slot": "site_board",
+      "type": "场地／树／比例人物示意",
+      "type_confidence": "低：不是1926材质考据",
+      "evidence": "第一轮场地示意",
+      "qualification": "不属于室内1926核定材质；保留兼容槽名。",
+      "colour_status": "非核定色号",
+      "preview_rgba_linear": [
+        0.6,
+        0.6,
+        0.6,
+        1
+      ],
+      "roughness": 0.88,
+      "metallic": 0,
+      "shader_style": "plain",
+      "texture_status": "程序化示意纹理；不是原材质扫描；粗糙度和金属度不是实测数据"
+    },
+    {
+      "slot": "tree",
+      "type": "场地／树／比例人物示意",
+      "type_confidence": "低：不是1926材质考据",
+      "evidence": "第一轮场地示意",
+      "qualification": "不属于室内1926核定材质；保留兼容槽名。",
+      "colour_status": "非核定色号",
+      "preview_rgba_linear": [
+        0.6,
+        0.6,
+        0.6,
+        1
+      ],
+      "roughness": 0.88,
+      "metallic": 0,
+      "shader_style": "plain",
+      "texture_status": "程序化示意纹理；不是原材质扫描；粗糙度和金属度不是实测数据"
+    },
+    {
+      "slot": "figure",
+      "type": "场地／树／比例人物示意",
+      "type_confidence": "低：不是1926材质考据",
+      "evidence": "第一轮场地示意",
+      "qualification": "不属于室内1926核定材质；保留兼容槽名。",
+      "colour_status": "非核定色号",
+      "preview_rgba_linear": [
+        0.6,
+        0.6,
+        0.6,
+        1
+      ],
+      "roughness": 0.88,
+      "metallic": 0,
+      "shader_style": "plain",
+      "texture_status": "程序化示意纹理；不是原材质扫描；粗糙度和金属度不是实测数据"
+    },
+    {
+      "slot": "section_cap",
+      "type": "剖切补面显示材质",
+      "type_confidence": "不适用：解释图形",
+      "evidence": "本项目教学制图",
+      "qualification": "深灰仅区分截面，不是历史材料或结构层次证据。",
+      "colour_status": "非核定色号",
+      "preview_rgba_linear": [
+        0.2,
+        0.2,
+        0.2,
+        1
+      ],
+      "roughness": 0.7,
+      "metallic": 0,
+      "shader_style": "plain",
+      "texture_status": "程序化示意纹理；不是原材质扫描；粗糙度和金属度不是实测数据"
+    }
+  ]
+}
